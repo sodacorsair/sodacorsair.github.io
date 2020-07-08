@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no">
+
+    
+      <link rel="icon" href="/favicon.ico" />
+    
+
+    <title>
+        
+          SodaCorsair&#39;s Blog
+        
+    </title>
+
+    <!-- Spectre.css framework -->
+    <link rel="stylesheet" href="https://unpkg.com/spectre.css/dist/spectre.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/spectre.css/dist/spectre-exp.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/spectre.css/dist/spectre-icons.min.css">
+
+    <!-- theme css & js -->
+    
+<link rel="stylesheet" href="/css/book.css">
+
+    
+<script src="/js/book.js"></script>
+
+
+    <!-- tocbot -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tocbot/4.4.2/tocbot.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tocbot/4.4.2/tocbot.css">
+    
+    <!-- katex -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css">
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/zooming/2.1.1/zooming.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const zooming = new Zooming()
+    zooming.listen('.book-content img')
+})
+</script>
+
+<meta name="generator" content="Hexo 4.2.1"></head>
+
+<body>
+
+<div class="book-container">
+  <div class="book-sidebar">
+    <div class="book-brand">
+  <a href="/">
+    <span>SodaCorsair&#39;s Blog</span>
+  </a>
+</div>
+    <div class="book-menu">
+  <ul>
+<li><a href="/">主页</a></li>
+</ul>
+<h2 id="杂文集">杂文集</h2>
+<ul>
+<li><a href="/%E6%9D%82%E6%96%87%E9%9B%86/%E5%BB%BA%E7%AB%99%E5%B0%8F%E8%AE%B0">建站小记</a></li>
+</ul>
+<h2 id="算法与数据结构">算法与数据结构</h2>
+<pre><code>* 算法基础
+* [heap](/算法与数据结构/算法基础/heap)
+</code></pre>
+<ul>
+<li><a href="/%E7%AE%97%E6%B3%95%E4%B8%8E%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/%E5%85%AB%E5%A4%A7%E5%B1%B1%E4%BA%BA">八大山人</a></li>
+</ul>
+<h2 id="系统设计">系统设计</h2>
+<ul>
+<li><a href="/%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1/system-design">system design</a></li>
+</ul>
+<ul>
+<li><a href="/about">关于</a></li>
+</ul>
+
+</div>
+
+
+<script src="/js/book-menu.js"></script>
+
+  </div>
+
+  <div class="sidebar-toggle" onclick="sidebar_toggle()" onmouseover="add_inner()" onmouseleave="remove_inner()">
+  <div class="sidebar-toggle-inner"></div>
+</div>
+
+<script>
+function add_inner() {
+  let inner = document.querySelector('.sidebar-toggle-inner')
+  inner.classList.add('show')  
+}
+
+function remove_inner() {
+  let inner = document.querySelector('.sidebar-toggle-inner')
+  inner.classList.remove('show')
+}
+
+function sidebar_toggle() {
+    let sidebar_toggle = document.querySelector('.sidebar-toggle')
+    let sidebar = document.querySelector('.book-sidebar')
+    let content = document.querySelector('.off-canvas-content')
+    if (sidebar_toggle.classList.contains('extend')) { // show
+        sidebar_toggle.classList.remove('extend')
+        sidebar.classList.remove('hide')
+        content.classList.remove('extend')
+    }
+    else { // hide
+        sidebar_toggle.classList.add('extend')
+        sidebar.classList.add('hide')
+        content.classList.add('extend')
+    }
+}
+</script>
+
+  <div class="off-canvas-content">
+    <div class="columns">
+      <div class="column col-10 col-lg-12">
+        <div class="book-navbar">
+          <!-- For Responsive Layout -->
+
+<header class="navbar">
+  <section class="navbar-section">
+    <a onclick="open_sidebar()">
+      <i class="icon icon-menu"></i>
+    </a>
+  </section>
+</header>
+
+        </div>
+        <div class="book-content">
+          <div class='book-archive'>
+  <!-- Title -->
+  
+    <h1>Archives</h1>
+  
+
+  
+    <!-- Split post by year -->
+    
+  
+
+  
+      <div class="years">
+          <h2>2020</h2>
+          <ul class="archive-list-item">
+          
+              <li>
+                <span>2020-07-08</span>
+                <a href="/算法与数据结构/算法基础/heap/">
+                  算法与数据结构/算法基础/heap
+                </a>
+              </li>
+          
+              <li>
+                <span>2020-07-08</span>
+                <a href="/杂文集/建站小记/">
+                  建站小记
+                </a>
+              </li>
+          
+              <li>
+                <span>2020-07-08</span>
+                <a href="/系统设计/system-design/">
+                  系统设计/system-design
+                </a>
+              </li>
+          
+              <li>
+                <span>2020-07-08</span>
+                <a href="/算法与数据结构/八大山人/">
+                  算法与数据结构/八大山人
+                </a>
+              </li>
+          
+              <li>
+                <span>2020-07-08</span>
+                <a href="/menu/">
+                  menu
+                </a>
+              </li>
+          
+              <li>
+                <span>2020-07-08</span>
+                <a href="/home/">
+                  home
+                </a>
+              </li>
+          
+              <li>
+                <span>2020-07-08</span>
+                <a href="/about/">
+                  about
+                </a>
+              </li>
+          
+          </ul>
+      </div>
+  
+
+  
+</div>
+        </div>
+      </div>
+      <div class="column col-2 hide-lg">
+        <div class="book-post-info">
+  
+    <div class="book-post-meta">
+
+  <div class="author">
+
+    <!-- Author image -->
+    <div class="author-img">
+      
+        <figure
+          class="avatar avatar-lg"
+          data-initial="S"
+          style="background-color: #3b4351;">
+        </figure>
+      
+    </div>
+
+    <!-- Author title -->
+    <div class="author-title">
+      <div>SodaCorsair</div>
+      <div></div>
+    </div>
+  </div>
+
+  
+
+  <div class="divider"></div>
+</div>
+  
+
+  <div class="book-tocbot">
+</div>
+<div class="book-tocbot-menu">
+  <a class="book-toc-expand" onclick="expand_toc()">Expand all</a>
+  <a onclick="go_top()">Back to top</a>
+  <a onclick="go_bottom()">Go to bottom</a>
+</div>
+
+
+<script src="/js/book-toc.js"></script>
+
+</div>
+      </div>
+    </div>
+  </div>
+  
+  <a class="off-canvas-overlay" onclick="hide_canvas()"></a>
+</div>
+
+</body>
+</html>
+
+
+<script src="/js/book.js"></script>

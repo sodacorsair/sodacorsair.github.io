@@ -78,8 +78,7 @@ if __name__ == "__main__":
     path = os.getcwd() + "\\"
 
     if os.path.exists(path + "_posts"):
-        if os.listdir(path + "_posts"):
-            shutil.rmtree(path + "_posts")
+        shutil.rmtree(path + "_posts")
 
     content = "";
     content += "* [主页](/)\n";

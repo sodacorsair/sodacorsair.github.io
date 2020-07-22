@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no">
+
+    
+      <link rel="icon" href="/favicon.ico" />
+    
+
+    <title>
+        
+          谈谈内卷化 - SodaCorsair&#39;s Blog
+        
+    </title>
+
+    <!-- Spectre.css framework -->
+    <link rel="stylesheet" href="https://unpkg.com/spectre.css/dist/spectre.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/spectre.css/dist/spectre-exp.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/spectre.css/dist/spectre-icons.min.css">
+
+    <!-- theme css & js -->
+    
+<link rel="stylesheet" href="/css/book.css">
+
+    
+<script src="/js/book.js"></script>
+
+
+    <!-- tocbot -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tocbot/4.4.2/tocbot.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tocbot/4.4.2/tocbot.css">
+    
+    <!-- katex -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css">
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/zooming/2.1.1/zooming.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const zooming = new Zooming()
+    zooming.listen('.book-content img')
+})
+</script>
+
+<meta name="generator" content="Hexo 4.2.1"></head>
+
+<body>
+
+<div class="book-container">
+  <div class="book-sidebar">
+    <div class="book-brand">
+  <a href="/">
+    <span>SodaCorsair&#39;s Blog</span>
+  </a>
+</div>
+    <div class="book-menu">
+  <ul>
+<li><a href="/">主页</a></li>
+</ul>
+<h2 id="杂文集">杂文集</h2>
+<ul>
+<li><a href="/%E6%9D%82%E6%96%87%E9%9B%86/%E5%BB%BA%E7%AB%99%E5%B0%8F%E8%AE%B0">建站小记</a></li>
+<li><a href="/%E6%9D%82%E6%96%87%E9%9B%86/%E4%BB%8E%E6%B7%B1%E5%9C%B3%E5%88%B0%E8%8B%8F%E5%B7%9E">从深圳到苏州</a></li>
+<li><a href="/%E6%9D%82%E6%96%87%E9%9B%86/%E8%B0%88%E8%B0%88%E5%86%85%E5%8D%B7%E5%8C%96">谈谈内卷化</a></li>
+</ul>
+<ul>
+<li><a href="/about">关于</a></li>
+</ul>
+
+</div>
+
+
+<script src="/js/book-menu.js"></script>
+
+  </div>
+
+  <div class="sidebar-toggle" onclick="sidebar_toggle()" onmouseover="add_inner()" onmouseleave="remove_inner()">
+  <div class="sidebar-toggle-inner"></div>
+</div>
+
+<script>
+function add_inner() {
+  let inner = document.querySelector('.sidebar-toggle-inner')
+  inner.classList.add('show')  
+}
+
+function remove_inner() {
+  let inner = document.querySelector('.sidebar-toggle-inner')
+  inner.classList.remove('show')
+}
+
+function sidebar_toggle() {
+    let sidebar_toggle = document.querySelector('.sidebar-toggle')
+    let sidebar = document.querySelector('.book-sidebar')
+    let content = document.querySelector('.off-canvas-content')
+    if (sidebar_toggle.classList.contains('extend')) { // show
+        sidebar_toggle.classList.remove('extend')
+        sidebar.classList.remove('hide')
+        content.classList.remove('extend')
+    }
+    else { // hide
+        sidebar_toggle.classList.add('extend')
+        sidebar.classList.add('hide')
+        content.classList.add('extend')
+    }
+}
+</script>
+
+  <div class="off-canvas-content">
+    <div class="columns">
+      <div class="column col-10 col-lg-12">
+        <div class="book-navbar">
+          <!-- For Responsive Layout -->
+
+<header class="navbar">
+  <section class="navbar-section">
+    <a onclick="open_sidebar()">
+      <i class="icon icon-menu"></i>
+    </a>
+  </section>
+</header>
+
+        </div>
+        <div class="book-content">
+          <div class="book-post">
+  <h1><center>谈谈内卷化</center></h1>
+<p>内卷是最近网络上很流行的词汇，概因经济发展降速之后，大部分国内企业普遍存在着违反劳动法的加班现象而开始引人注目。互联网企业中的“996”现象又因为GitHub上的一次抗议行动逐渐被网络世界上的更多人知道，其实何止“996”，某些传统工科行业，科研单位甚至于一向以养生著称的某些国企事业单位都存在着“996”甚至“007”的行为。而内卷这个词首先被知乎上的某些答主从人类学领域引用进来，用来指代大量人口扎堆集中于某个区域，用更明了的话来讲，大部分人只是把供过于求导致恶性竞争当做是内卷的本义，这样和原来的含义相差甚远。比如截取知乎上用户的发言：</p>
+<img src="https://user-images.githubusercontent.com/31685234/88189876-248d5d80-cc6c-11ea-95ea-3b93d788aae2.jpg" style="zoom:75%" />
+<p>可以看得出来里面谈的高考考生，程序员甚至一些深圳某些中学的老师被套上内卷的词其实指的是在零和博弈之下竞争的成本越来越高，但这不是内卷化的本义。</p>
+<p>内卷这个词来自Clifford Geertz的<a href="https://en.wikipedia.org/wiki/Agricultural_Involution" target="_blank" rel="noopener">关于印尼数个世纪水稻种植的观察</a>，随着外来的荷兰殖民者的要求和内部的人口压力，爪哇岛上的水稻社群中单位面积产出增加但是单位人口产出却是减少的，他把这种社会复杂性的提高却不伴随着技术或者政治上的改革的过程称作内卷化。</p>
+<p>我最早知道内卷化这个词是在刚上大学从辉格的<a href="http://headsalon.org/archives/3460.html" target="_blank" rel="noopener">这篇文章</a>，（不过话说回来我很早接触到很多的小众词汇现在都莫名其妙流行开来，包括不限于10年左右的膜蛤论坛，哲♂学，inm等，不过潮汕英豪传这些还没人提过）里面谈到汉唐时期水稻耕作区中常见水车，耕牛，犁铧等役畜或者农具，但到明清时期大部分被秧马（如下图所示)等农具取代，可以看出从唐汉时期开始随着越南的占城稻和哥伦布大交换等高产作物的引入，使得土地的理论产出极限被抬高，与此同时中国人口从盛唐时期的五千万人增加到明清时的上亿人口，人作为劳动因素的边际成本下降，逐渐取代水稻种植中的非劳动力因素。这也带来一个很矛盾的事实，农业的产量和社会的规模都增大了，但是人的劳动效率和对于新工具的创新动力却是下降的。</p>
+<img src="https://user-images.githubusercontent.com/31685234/88194143-0c6c0d00-cc71-11ea-9805-894dee45723c.jpg" style="zoom:30%" />
+<p>正好这些天在读《企鹅欧洲史·竞逐权力》，里面讲到英国能先于其他国家发生工业革命的很重要的一个原因是人力成本的高昂。英国在经历圈地运动，第二次农业革命和早期手工业发展后，本国的部分人口被释放到纺织业，采矿业，制造业等第二产业部门，靠着廉价的原料供应和海外市场使得劳动力身价居高不下，于是使用机械代替人力便是合算的买卖。煤井和沼泽的抽水需要蒸汽机，而蒸汽机械的发展使得汽船火车等交通行业的革新成为可能。英国最先开通曼彻斯特到利物浦的带有蒸汽机车的铁路，而俄国在圣彼得堡地区的内河网络在1815年就有蒸汽机船的通航，但由于纤夫实在是太便宜了，直到19世纪末内河航运才完成了初步的机械化。上面可能有人会问怎么铁路还有加个带蒸汽机车的定语，这不废话吗。看过《让子弹飞》的应该对鹅城铁道上跑着马拉驿车很有印象，其实铁轨交通远早于机车就出现了，这种事在当时欧洲大部分地区很普遍，在奥地利一直存在到19世纪末期。</p>
+<p>倪光南讲过中国的工程师红利将会取代人口红利，虽然中国整体学历水平不高，但是近二十年来高等教育产业比实业大跃进的发展使得高教毕业生的供给是过剩的，而“996”这些游走于违法地带的现象拉低劳动单位时间成本和效率，老油条都知道大部分是在摸鱼，然后加班是给老板看的。缩短工作时间会导致资本逃离比如Nike搬到东南亚和一些薄利企业倒闭也是经常见到的说辞，之前的经济确实经历过一段“奋斗式”发展过程，与英国在第一次工业革命类似，加入世贸组织之后国内产业的利润大部分来自于外向型经济，世界工厂和“Made in China”之类的揶揄也见诸于这一时期。现在制造业的劳动力成本上涨，越来越多的低端产业迁入次大陆或者东南亚等地区，另一方面全球的孤立主义思想正在抬头，之前二十年对于小老板们而言美好的外贸经济时期马上就要结束了。如同经常看到的致富故事一样，烙煎饼的省吃俭用加班加点整出了一百张煎饼，但现在一个人也不买烙这么多有什么用，你想让底下的学徒买煎饼自己去吃，但是学徒太能干了一个能顶五个人，但学徒也就吃得下一张，其他五个人干瞪眼看。</p>
+<p>外贸干涸，内需萎缩，实业不挣钱，相比于上面的稻田寓言而言，可预见的未来内国内人口不会达到传统的农业上限而是由于养育成本原因呈现下降趋势，但这里对标的其实是每年新培养的高等教育人口，容纳的岗位相比而言不多。内卷化的启示在于如果一个产业依赖于廉价劳动力的投入是相当危险的，对于劳动者而言自身的福祉不升反降，当然这对资本而言确实不怎么关心，另一方面人力的潜能是有限的，但由于低成本的人力避开另一条道路的发展，由此带来的危害将会后患无穷。</p>
+
+</div>
+
+
+
+
+<script src="/js/book-post.js"></script>
+
+        </div>
+      </div>
+      <div class="column col-2 hide-lg">
+        <div class="book-post-info">
+  
+    <div class="book-post-meta">
+
+  <div class="author">
+
+    <!-- Author image -->
+    <div class="author-img">
+      
+        <figure
+          class="avatar avatar-lg"
+          data-initial="S"
+          style="background-color: #3b4351;">
+        </figure>
+      
+    </div>
+
+    <!-- Author title -->
+    <div class="author-title">
+      <div>SodaCorsair</div>
+      <div>2020-07-23</div>
+    </div>
+  </div>
+
+  
+
+  <div class="divider"></div>
+</div>
+  
+
+  <div class="book-tocbot">
+</div>
+<div class="book-tocbot-menu">
+  <a class="book-toc-expand" onclick="expand_toc()">Expand all</a>
+  <a onclick="go_top()">Back to top</a>
+  <a onclick="go_bottom()">Go to bottom</a>
+</div>
+
+
+<script src="/js/book-toc.js"></script>
+
+</div>
+      </div>
+    </div>
+  </div>
+  
+  <a class="off-canvas-overlay" onclick="hide_canvas()"></a>
+</div>
+
+</body>
+</html>
+
+
+<script src="/js/book.js"></script>

@@ -48,6 +48,7 @@ def operate_list(l, content, level, path, files, prefix):
             src_path = os.getcwd() + "\\_source\\" + str(x) + ".md"
             files.append((os.path.getctime(src_path), prefix + path_name, str(x)))
             shutil.copy(src_path, path + path_name + ".md")
+            os.utime(path + path_name + ".md", (os.path.getatime(src_path), os.path.getctime(src_path)))
             content += "* [" + str(x) + "](" + prefix + path_name + ")\n"
     return content
 

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no">
+
+    
+      <link rel="icon" href="/favicon.ico" />
+    
+
+    <title>
+        
+          二分查找 - SodaCorsair&#39;s Blog
+        
+    </title>
+
+    <!-- Spectre.css framework -->
+    <link rel="stylesheet" href="https://unpkg.com/spectre.css/dist/spectre.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/spectre.css/dist/spectre-exp.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/spectre.css/dist/spectre-icons.min.css">
+
+    <!-- theme css & js -->
+    
+<link rel="stylesheet" href="/css/book.css">
+
+    
+<script src="/js/book.js"></script>
+
+
+    <!-- tocbot -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tocbot/4.4.2/tocbot.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tocbot/4.4.2/tocbot.css">
+    
+    <!-- katex -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css">
+
+    
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/zooming/2.1.1/zooming.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const zooming = new Zooming()
+    zooming.listen('.book-content img')
+})
+</script>
+
+<meta name="generator" content="Hexo 4.2.1"></head>
+
+<body>
+
+<div class="book-container">
+  <div class="book-sidebar">
+    <div class="book-brand">
+  <a href="/">
+    <span>SodaCorsair&#39;s Blog</span>
+  </a>
+</div>
+    <div class="book-menu">
+  <ul>
+<li><a href="/">主页</a></li>
+</ul>
+<h2 id="算法与数据结构">算法与数据结构</h2>
+<ul>
+<li><a href="/%E7%AE%97%E6%B3%95%E4%B8%8E%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/%E4%BA%8C%E5%88%86%E6%9F%A5%E6%89%BE">二分查找</a></li>
+</ul>
+<h2 id="杂文集">杂文集</h2>
+<ul>
+<li><a href="/%E6%9D%82%E6%96%87%E9%9B%86/%E5%BB%BA%E7%AB%99%E5%B0%8F%E8%AE%B0">建站小记</a></li>
+<li><a href="/%E6%9D%82%E6%96%87%E9%9B%86/%E4%BB%8E%E6%B7%B1%E5%9C%B3%E5%88%B0%E8%8B%8F%E5%B7%9E">从深圳到苏州</a></li>
+<li><a href="/%E6%9D%82%E6%96%87%E9%9B%86/%E8%B0%88%E8%B0%88%E5%86%85%E5%8D%B7%E5%8C%96">谈谈内卷化</a></li>
+</ul>
+<ul>
+<li><a href="/about">关于</a></li>
+</ul>
+
+</div>
+
+
+<script src="/js/book-menu.js"></script>
+
+  </div>
+
+  <div class="sidebar-toggle" onclick="sidebar_toggle()" onmouseover="add_inner()" onmouseleave="remove_inner()">
+  <div class="sidebar-toggle-inner"></div>
+</div>
+
+<script>
+function add_inner() {
+  let inner = document.querySelector('.sidebar-toggle-inner')
+  inner.classList.add('show')  
+}
+
+function remove_inner() {
+  let inner = document.querySelector('.sidebar-toggle-inner')
+  inner.classList.remove('show')
+}
+
+function sidebar_toggle() {
+    let sidebar_toggle = document.querySelector('.sidebar-toggle')
+    let sidebar = document.querySelector('.book-sidebar')
+    let content = document.querySelector('.off-canvas-content')
+    if (sidebar_toggle.classList.contains('extend')) { // show
+        sidebar_toggle.classList.remove('extend')
+        sidebar.classList.remove('hide')
+        content.classList.remove('extend')
+    }
+    else { // hide
+        sidebar_toggle.classList.add('extend')
+        sidebar.classList.add('hide')
+        content.classList.add('extend')
+    }
+}
+</script>
+
+  <div class="off-canvas-content">
+    <div class="columns">
+      <div class="column col-10 col-lg-12">
+        <div class="book-navbar">
+          <!-- For Responsive Layout -->
+
+<header class="navbar">
+  <section class="navbar-section">
+    <a onclick="open_sidebar()">
+      <i class="icon icon-menu"></i>
+    </a>
+  </section>
+</header>
+
+        </div>
+        <div class="book-content">
+          <div class="book-post">
+  <h1><center>二分查找</center></h1>
+<blockquote>
+<p>Although the basic idea of binary search is comparatively straightforward, the details can be surprisingly tricky.</p>
+<p>​	—Donald Knuth. The Art of Computer Programming.</p>
+</blockquote>
+<p>二分查找是一种理解起来非常简单，但不管是初学算法还是有一定基础的人都很容易掉进陷阱里的算法。</p>
+<h2 id="直觉">直觉</h2>
+<p>首先介绍一个猜数字的游戏，从1~100一共100个数字中任取一个数字<code>target</code>，竞猜者每猜一个数字都会得到“太小”，“太大”，“猜对了”这三种反馈，现要求竞猜者尽可能用最少的次数猜中这个数字。不少人应该能想到，先去猜50，如果太小就去选右边区间的中位数75，如果太大则去选25，依次类推，这样的算法的时间复杂度为<span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi mathvariant="normal">O</mi><mo stretchy="false">(</mo><mi>l</mi><mi>o</mi><mi>g</mi><mi>N</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Omicron(logN)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">O</span></span><span class="mopen">(</span><span class="mord mathdefault" style="margin-right:0.01968em;">l</span><span class="mord mathdefault">o</span><span class="mord mathdefault" style="margin-right:0.03588em;">g</span><span class="mord mathdefault" style="margin-right:0.10903em;">N</span><span class="mclose">)</span></span></span></span>，二分查找这样就从直觉上理解了。</p>
+<p>事实上二分查找是<a href="https://en.wikipedia.org/wiki/Trial_and_error" target="_blank" rel="noopener">试错法（trail and error）</a>一种应用，通过在搜索空间中进行猜测，再通过猜测的结果缩小搜索空间，最后搜索空间收敛便得到我们需要的答案，这篇<a href="https://leetcode.com/problems/find-k-th-smallest-pair-distance/discuss/109082/approach-the-problem-using-the-trial-and-error-algorithm" target="_blank" rel="noopener">LeetCode上的帖子</a>对这种思想有着极好的阐述。如果在验证猜测结果后只是将猜测结果从搜索空间中排除出去，那么试错法便会特化为常说的暴力解法。</p>
+<p>好的，先写出这个猜数字游戏的代码：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// guess(int x) is the API that returns 1 if x greater than answer, 0 if equal and -1 if less.</span></span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">int</span> <span class="title">guessNumber</span><span class="params">()</span> </span>&#123;</span><br><span class="line">    <span class="keyword">int</span> lo = <span class="number">1</span>, hi = <span class="number">100</span>;</span><br><span class="line">    <span class="comment">// 1. exit condition</span></span><br><span class="line">    <span class="keyword">while</span> (lo &lt;= hi) &#123;</span><br><span class="line">        <span class="comment">// 2. how to compute middle value</span></span><br><span class="line">        <span class="keyword">int</span> mid = (lo + hi) / <span class="number">2</span>;</span><br><span class="line">        <span class="comment">// 3. how to move boundaries lo or hi</span></span><br><span class="line">        <span class="keyword">if</span> (guess(mid) &gt; <span class="number">0</span>) hi = mid - <span class="number">1</span>；</span><br><span class="line">        <span class="keyword">else</span> <span class="keyword">if</span> (guess(mid) &lt; <span class="number">0</span>) lo = mid + <span class="number">1</span>;</span><br><span class="line">        <span class="keyword">else</span> <span class="keyword">return</span> mid;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="comment">// impossible</span></span><br><span class="line">    <span class="keyword">return</span> -<span class="number">1</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>如果猜的数<code>mid</code>小于答案，那么我们把<code>lo</code>移到<code>mid+1</code>这样以后猜的数不会比这更小，同理把<code>hi</code>移到<code>mid-1</code>，如果<code>mid</code>命中结果直接返回，这样写出来的二分查找初学者理解起来非常容易，也很直观看出来它最后总会收敛退出循环。</p>
+<p>根据二分查找退出循环条件，二分查找的写法可以分为三种，而这三种写法我打算用区间分析法的思想来进行命名。</p>
+<h2 id="开区间和开区间">开区间和开区间</h2>
+<p>希望看这篇文章的读者没有忘掉初中学的关于函数区间的知识，即使忘了也没关系自行搜索一下快速了解开区间和闭区间的概念。</p>
+<p>为了与后面保持一致，上面的写法可以改写为：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">int</span> <span class="title">guessNumber</span><span class="params">()</span> </span>&#123;</span><br><span class="line">    <span class="keyword">int</span> lo = <span class="number">1</span>, hi = <span class="number">100</span>;</span><br><span class="line">    <span class="keyword">while</span> (lo &lt;= hi) &#123;</span><br><span class="line">        <span class="keyword">int</span> mid = (lo + hi) / <span class="number">2</span>;</span><br><span class="line">        <span class="keyword">if</span> (guess(mid) &gt; <span class="number">0</span>) hi = mid - <span class="number">1</span>;</span><br><span class="line">        <span class="keyword">else</span> lo = mid + <span class="number">1</span>;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> hi;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>这么写看起来有点古怪，现在开始引入<strong>区间分析法</strong>。假如我们把1到100当成一个连续单调增的搜索区间，在区间两端分别插入哨兵<span class="katex"><span class="katex-mathml"><math><semantics><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.66666em;vertical-align:-0.08333em;"></span><span class="mord">−</span><span class="mord">∞</span></span></span></span>和<span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infin</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord">∞</span></span></span></span>，如下图所示：</p>
+<img src="https://user-images.githubusercontent.com/31685234/88307001-ff691f80-cd3d-11ea-8d16-2077090e3077.jpg" style="zoom: 100%" />
+<p>如果像上图一样把左端到<code>lo</code>和<code>hi</code>到右端的区间分别想象成分别具有某种属性的区间，而我们要寻找的答案正好位于这两个区间的交汇点，那么这两个区间分别是什么样的呢？由退出条件<code>lo &lt;= hi</code>可以知道当循环退出时会满足关系式<code>hi + 1 == lo</code>，如果要保证最后两个区间完全覆盖整个搜索区间，那么这两个区间一个为<span class="katex"><span class="katex-mathml"><math><semantics><mrow><mo stretchy="false">[</mo><mo>−</mo><mi mathvariant="normal">∞</mi><mo separator="true">,</mo><mi>l</mi><mi>o</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\lbrack-\infty,lo)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">−</span><span class="mord">∞</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathdefault" style="margin-right:0.01968em;">l</span><span class="mord mathdefault">o</span><span class="mclose">)</span></span></span></span>的左闭右开区间，另一个为<span class="katex"><span class="katex-mathml"><math><semantics><mrow><mo stretchy="false">(</mo><mi>h</mi><mi>i</mi><mo separator="true">,</mo><mo>+</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">(hi, +\infty\rbrack</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathdefault">h</span><span class="mord mathdefault">i</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord">+</span><span class="mord">∞</span><span class="mclose">]</span></span></span></span>的左开右闭区间，如果只关注<code>lo</code>和<code>hi</code>的话那么这两个区间都为开区间。而通过上述代码片段可以看出来<span class="katex"><span class="katex-mathml"><math><semantics><mrow><mo stretchy="false">[</mo><mo>−</mo><mi mathvariant="normal">∞</mi><mo separator="true">,</mo><mi>l</mi><mi>o</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\lbrack-\infty,lo)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">−</span><span class="mord">∞</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathdefault" style="margin-right:0.01968em;">l</span><span class="mord mathdefault">o</span><span class="mclose">)</span></span></span></span>中的所有数满足小于等于答案，而<span class="katex"><span class="katex-mathml"><math><semantics><mrow><mo stretchy="false">(</mo><mi>h</mi><mi>i</mi><mo separator="true">,</mo><mo>+</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">(hi, +\infty\rbrack</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathdefault">h</span><span class="mord mathdefault">i</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord">+</span><span class="mord">∞</span><span class="mclose">]</span></span></span></span>中的数则大于答案。一开始初始值的设定就可以搞清楚了，在没有搜索开始时，<span class="katex"><span class="katex-mathml"><math><semantics><mrow><mo stretchy="false">[</mo><mo>−</mo><mi mathvariant="normal">∞</mi><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\lbrack-\infty,1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">−</span><span class="mord">∞</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span>和<span class="katex"><span class="katex-mathml"><math><semantics><mrow><mo stretchy="false">(</mo><mn>100</mn><mo separator="true">,</mo><mo>+</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">(100, +\infty\rbrack</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mord">0</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord">+</span><span class="mord">∞</span><span class="mclose">]</span></span></span></span>时不会违反上述的属性。而每次搜索得出<code>mid</code>的属性之后，假如<code>guess(mid) &lt;= 0</code>那么就令<code>lo = mid + 1</code>将<code>mid</code>以及左边的所有值都包含在<code>lo</code>所在的开区间，而当<code>guess(mid) &gt; 0</code>时同理让<code>hi = mid - 1</code>。</p>
+<p>当搜索结束时，由于答案一定存在和整个区间为单调增，所以最终结果一定为<code>lo - 1</code>也即为<code>hi</code>这个值。比如上图假设答案为98。</p>
+<h2 id="如何计算mid">如何计算mid</h2>
+<p><code>mid</code>的计算其实也是存在陷阱的。如果选取的<code>lo</code>和<code>hi</code>足够大，那么<code>(lo + hi) / 2</code>的计算过程是有可能产生溢出的。为了解决这个问题，可以把<code>lo + hi</code>的结果进行无符号右移，这样即使溢出成为负数由于逻辑右移不会在符号位上进行补1，自然结果不会出错。</p>
+<p>那么把</p>
+<p><code>int mid = (lo + hi) / 2</code></p>
+<p>修改为</p>
+<p><code>int mid = (lo + hi) &gt;&gt;&gt; 2</code></p>
+<p>有趣的是Java实现的二分查找里这个bug一直存在了10年之久，存在于<code>java.util.Arrays.binarySearch</code>里面。感兴趣的可以看看这个前G家工程师写的<a href="https://www.imooc.com/article/19963" target="_blank" rel="noopener">文章</a>。</p>
+<p>另外，<code>int mid = (lo + hi) &gt;&gt;&gt; 2</code>是可以写为<code>int mid = (lo + hi + 1) &gt;&gt;&gt; 2</code>，在上面的写法它们是等价的。但如果换到下面的开闭区间的写法，那么你就要小心了。</p>
+<h2 id="开区间和闭区间">开区间和闭区间</h2>
+<p>如果我们再把上面的写法变一变：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">int</span> <span class="title">guessNumber</span><span class="params">()</span> </span>&#123;</span><br><span class="line">    <span class="keyword">int</span> lo = <span class="number">1</span>, hi = <span class="number">101</span>;</span><br><span class="line">    <span class="keyword">while</span> (lo &lt; hi) &#123;</span><br><span class="line">        <span class="keyword">int</span> mid = (lo + hi) &gt;&gt;&gt; <span class="number">2</span>;</span><br><span class="line">        <span class="keyword">if</span> (guess(mid) &gt;= <span class="number">0</span>) hi = mid;</span><br><span class="line">        <span class="keyword">else</span> lo = mid + <span class="number">1</span>;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="comment">// return either lo or hi</span></span><br><span class="line">    <span class="keyword">return</span> hi;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>这个时候我们发现退出条件变为<code>lo &lt; hi</code>，运用上述的区间分析法可以画出另一幅图：</p>
+<img src="https://user-images.githubusercontent.com/31685234/88312192-6be71d00-cd44-11ea-8cca-1256fda942c7.jpg" />
+<p>嗯，应该很快就能看出来，当循环结束时满足关系式<code>lo == hi</code>，所以如果两个区间应该一个为开区间，一个为闭区间，这样把覆盖所有的区间。左边区间内的数小于答案，而右边区间则大于等于答案，又由于右边区间是闭区间所以右边区间的左端点值就是我们要求的答案，听起来好像挺拗口。</p>
+<p>可能你会问到，凭什么左边一定要是开区间，右边是闭区间，颠倒过来可不可以？</p>
+<p>答案是不行的，否则这个程序就会成为死循环。问题出在上面所讲的<code>mid</code>中间值的计算方式上面。</p>
+<p>假设程序是对的，当它退出的前一刻，<code>lo</code>和<code>hi</code>值是相邻分布的，如图所示：</p>
+<img src="https://user-images.githubusercontent.com/31685234/88313209-c339bd00-cd45-11ea-9151-73e117e8a0d8.jpg" />
+<p>感兴趣的读者可以自证一下，此时<code>int mid = (lo + hi) / 2</code>计算之后<code>mid</code>的取值永远落在<code>lo</code>上面。假设此时要移动<code>lo</code>来扩张左边区间，但很不幸地是，如果左边区间为闭区间，<code>lo = mid</code>只会使得整个过程再来一遍。所以左边区间必须作为开区间来完成最后的收敛，如果我们要左边是闭区间并且区间的右端点是答案的话那么代码就要改写为下面这样：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">int</span> <span class="title">guessNumber</span><span class="params">()</span> </span>&#123;</span><br><span class="line">    <span class="keyword">int</span> lo = <span class="number">0</span>, hi = <span class="number">100</span>;</span><br><span class="line">    <span class="keyword">while</span> (lo &lt; hi) &#123;</span><br><span class="line">        <span class="keyword">int</span> mid = (lo + hi + <span class="number">1</span>) &gt;&gt;&gt; <span class="number">2</span>;</span><br><span class="line">        <span class="keyword">if</span> (guess(mid) &gt; <span class="number">0</span>) hi = mid - <span class="number">1</span>;</span><br><span class="line">        <span class="keyword">else</span> lo = mid;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="comment">// return either lo or hi</span></span><br><span class="line">    <span class="keyword">return</span> hi;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>一般来讲，开开区间的写法一般用于精确值的查找，而开闭区间基本适用于一般情况。比如给出一个数<code>n</code>，让你找到在一个递增数组中是否存在，如果存在就返回索引，如果不存在则返回应该插入的索引。实际上这个问题就是让你以右边区间满足大于等于<code>n</code>，返回右边闭区间的左端点的索引。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">int</span> <span class="title">find</span><span class="params">(<span class="keyword">int</span> n, <span class="keyword">int</span>[] arr)</span> </span>&#123;</span><br><span class="line">    <span class="keyword">int</span> lo = <span class="number">0</span>, hi = arr.length;</span><br><span class="line">    <span class="keyword">while</span> (lo &lt; hi) &#123;</span><br><span class="line">        <span class="keyword">int</span> mid = (lo + hi) &gt;&gt;&gt; <span class="number">1</span>;</span><br><span class="line">        <span class="keyword">if</span> (arr[mid] &lt; n) lo = mid + <span class="number">1</span>;</span><br><span class="line">        <span class="keyword">else</span> hi = mid;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> hi;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>是不是很容易就能写出满足题意的代码？</p>
+<h2 id="闭区间和闭区间">闭区间和闭区间</h2>
+<p>第三种写法是这样的：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">int</span> <span class="title">guessNumber</span><span class="params">()</span> </span>&#123;</span><br><span class="line">    <span class="keyword">int</span> lo = <span class="number">0</span>, hi = <span class="number">101</span>;</span><br><span class="line">    <span class="keyword">while</span> (lo + <span class="number">1</span> &lt; hi) &#123;</span><br><span class="line">        <span class="keyword">int</span> mid = (lo + hi) / <span class="number">2</span>;</span><br><span class="line">        <span class="keyword">if</span> (guess(mid) &gt; <span class="number">0</span>) hi = mid;</span><br><span class="line">        <span class="keyword">else</span> lo = mid;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> lo;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>估计你的表情应该是这样的：</p>
+<img src="https://user-images.githubusercontent.com/31685234/88314903-2f1d2500-cd48-11ea-8cc0-f0a9a43092b0.jpg"  />
+<p>别说是你了，就是很多面试官也没见过这种写法，但它还真就是对的。运用区间分析法再画一张图：</p>
+<img src="https://user-images.githubusercontent.com/31685234/88315310-b7032f00-cd48-11ea-951e-c086172ba60f.jpg" />
+<p>可以看出来当循环终止时满足关系式<code>lo + 1 == hi</code>，那么为了覆盖整个区间左右两边都必须为闭区间，结合上面的分析你应该很快明白过来这代码为什么这么写。</p>
+<h2 id="不变量">不变量</h2>
+<p>但是区间分析法其实要求左右两个区间满足不同性质，这在某些场合是并不适用的。比如在《调试九法》中David曾经提到用二分排查法寻找电话线的故障，一捆电话线每次均分为两捆，如果其中一捆出现问题再到这捆中再进行这一过程。你能说被均分的两捆电话线除了有问题的那根之外有什么性质上的差异？</p>
+<p>来看一道题，假设一个数组[1,2,5,3,8,6,7,4]中寻找任意峰值，峰值的定义是该数比左右相邻的两数都大，只要返回任意一个峰值的索引即可，数组中的数不会重复且保证总有一个峰值存在，两端视为插入哨兵负无穷。</p>
+<p>这个题如果用二分查找来解的话，实在看不出左区间和右区间有什么性质上的差异呀，因为只要返回任意一个峰值，那么意味着两边的区间都可能包含不止一个的峰值。既然两边区间不管用，但是区间的交汇点保证能带来答案的话，那么搜索过程两区间中的未搜索区间满足始终有峰值的假设应该是可行的，那么这个假设就叫做不变量。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">int</span> <span class="title">findPeak</span><span class="params">(<span class="keyword">int</span>[] arr)</span> </span>&#123;</span><br><span class="line">    <span class="keyword">int</span> lo = <span class="number">0</span>, hi = arr.length - <span class="number">1</span>;</span><br><span class="line">    <span class="keyword">while</span> (lo &lt; hi) &#123;</span><br><span class="line">        <span class="keyword">int</span> mid = (lo + hi) &gt;&gt;&gt; <span class="number">1</span>;</span><br><span class="line">        <span class="keyword">if</span> (arr[mid] &lt; arr[mid + <span class="number">1</span>]) hi = mid;</span><br><span class="line">        <span class="keyword">else</span> lo = mid + <span class="number">1</span>;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> lo;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>这里面假设不变量：峰值一直存在于<code>[lo, hi]</code>中：</p>
+<ol>
+<li>
+<p>初始状态时，这一假设是满足的；</p>
+</li>
+<li>
+<p>在每次搜索开始时，假设上一次满足该假设，那么若求得的<code>arr[mid] &lt; arr[mid + 1]</code>，就说明<code>mid</code>有可能是峰值，将其纳入右边的闭区间；否则就不是峰值，排除出去，包含于左边的开区间；</p>
+</li>
+<li>
+<p>等循环退出时，由于不变量一直满足，此时<code>lo == hi</code>，那么<code>hi</code>或者<code>lo</code>就是要求的峰值索引。</p>
+</li>
+</ol>
+<h2 id="例题">例题</h2>
+<h3 id="旋转数组搜索">旋转数组搜索</h3>
+<p>假设某个递增数组<code>arr</code>在某个索引进行旋转操作，例如：</p>
+<p><code>[0,1,2,4,5,6,7]</code>变为<code>[4,5,6,7,0,1,2]</code>。</p>
+<p>该数组保证不包含重复值，给定一个目标值若存在让你返回在数组中的索引，否则返回<code>-1</code>。</p>
+<p>这道题很难区分左右区间有什么不同属性，所以在这里设定一个不变量，整个数组被轴枢划分为两个递增区域，假设<code>[lo, hi]</code>这个闭区间内存在目标值，假如这个数组存在目标值，于是有：</p>
+<ol>
+<li>
+<p>显然初始状态满足这个不变量;</p>
+</li>
+<li>
+<p>如果<code>arr[mid] &lt;= arr[hi]</code>就说明<code>mid</code>和<code>hi</code>在同一个递增区域中，考虑一般情况若·<code>lo</code>位于左边的递增区域，<code>mid</code>和<code>hi</code>位于右边的递增区域，那么再把<code>lo</code>移到<code>mid + 1</code>或者<code>hi</code>移到<code>mid</code>的过程中，显然目标值在<code>(mid, hi]</code>时将<code>lo</code>移到<code>mid + 1</code>的情况更简单，此时只需保证<code>target &lt;= nums[hi] &amp;&amp; target &gt; nums[mid]</code>；若<code>arr[mid] &gt; arr[hi]</code>，则说明<code>mid</code>和<code>hi</code>不在同一个递增区域中，考虑一般情况，<code>lo</code>和<code>mid</code>位于左边的递增区域，那么如果<code>target</code>在<code>[lo, mid]</code>时，将<code>hi</code>移到<code>mid</code>;</p>
+</li>
+<li>
+<p>循环退出时，<code>lo == hi</code>标志着<code>lo</code>值索引即为所求答案。</p>
+</li>
+</ol>
+<p>写成代码为：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">int</span> <span class="title">searchInRotateArray</span><span class="params">(<span class="keyword">int</span>[] arr, <span class="keyword">int</span> target)</span> </span>&#123;</span><br><span class="line">    <span class="keyword">int</span> lo = <span class="number">0</span>, hi = arr.length - <span class="number">1</span>;</span><br><span class="line">    <span class="keyword">while</span> (lo &lt; hi) &#123;</span><br><span class="line">        <span class="keyword">int</span> mid = (lo + hi) &gt;&gt;&gt; <span class="number">1</span>;</span><br><span class="line">        <span class="keyword">if</span> (arr[mid] &lt;= arr[hi]) &#123;</span><br><span class="line">            <span class="keyword">if</span> (target &gt; arr[mid] &amp;&amp; target &lt;= nums[hi]) lo = mid + <span class="number">1</span>;</span><br><span class="line">            <span class="keyword">else</span> hi = mid;</span><br><span class="line">        &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">            <span class="keyword">if</span> (target &lt;= arr[mid] &amp;&amp; target &gt; nums[hi]) hi = mid;</span><br><span class="line">            <span class="keyword">else</span> lo = mid +<span class="number">1</span>;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> nums.length == <span class="number">0</span> ? -<span class="number">1</span> : nums[lo] == target ? lo : -<span class="number">1</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>如果数组存在有重复值，此时当<code>arr[mid] == arr[hi]</code>时无法确定<code>mid</code>和<code>hi</code>是否在同一递增区域，需要单独拿出来讨论，假设<code>target == arr[hi]</code>那么这个值就找到了，否则在不变量成立的前提下将<code>hi</code>从区间剔除，维持不变量成立。</p>
+<p>代码如下：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">int</span> <span class="title">searchInRotateArrayWithDuplicates</span><span class="params">(<span class="keyword">int</span>[] arr, <span class="keyword">int</span> target)</span> </span>&#123;</span><br><span class="line">    <span class="keyword">int</span> lo = <span class="number">0</span>, hi = arr.length - <span class="number">1</span>;</span><br><span class="line">    <span class="keyword">while</span> (lo &lt; hi) &#123;</span><br><span class="line">        <span class="keyword">int</span> mid = (lo + hi) &gt;&gt;&gt; <span class="number">1</span>;</span><br><span class="line">        <span class="keyword">if</span> (arr[mid] &lt; arr[hi]) &#123;</span><br><span class="line">            <span class="keyword">if</span> (target &gt; arr[mid] &amp;&amp; target &lt;= nums[hi]) lo = mid + <span class="number">1</span>;</span><br><span class="line">            <span class="keyword">else</span> hi = mid;</span><br><span class="line">        &#125; <span class="keyword">else</span> <span class="keyword">if</span> (arr[mid] &gt; arr[hi]) &#123;</span><br><span class="line">            <span class="keyword">if</span> (target &lt;= arr[mid] &amp;&amp; target &gt; nums[hi]) hi = mid;</span><br><span class="line">            <span class="keyword">else</span> lo = mid +<span class="number">1</span>;</span><br><span class="line">        &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">        	<span class="keyword">if</span> (target == arr[hi]) <span class="keyword">return</span> hi;</span><br><span class="line">        	hi--;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> nums.length == <span class="number">0</span> ? -<span class="number">1</span> : nums[lo] == target ? lo : -<span class="number">1</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h3 id="带有黑名单的随机数挑选">带有黑名单的随机数挑选</h3>
+<p>假设有一个整数序列<code>[0, N)</code>和一个黑名单数组<code>B</code>，黑名单数组的数字不能被挑选。现在要求你撰写一个方法使得挑选出来的数字不在黑名单且满足随机分布。</p>
+<p>估计题意很容易看懂也能哈希表实现出来这样的要求，但如果说让你用二分查找去实现这个要求，那可能有点难。</p>
+<p>现在想象一下，假设黑名单数组按增序排列，且原数组长度为<code>N</code>，再将长度为<code>M</code>的黑名单数组挤出序列后，后面的数字依次补缺，那么对于<code>B[i] &lt; x &lt; B[i + 1]</code>而言，有关系式<code>x = index + i + 1</code>，其中<code>index</code>是<code>x</code>的索引，则<code>index + d + 1 &gt; B[i] + d - i &gt;= B[d], i &gt; d</code>。</p>
+<p>故代码可写为：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">Solution</span> </span>&#123;</span><br><span class="line">    <span class="keyword">int</span>[] b;</span><br><span class="line">    <span class="keyword">int</span> len;</span><br><span class="line">    Random rand;</span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="keyword">public</span> <span class="title">Solution</span><span class="params">(<span class="keyword">int</span> N, <span class="keyword">int</span>[] blacklist)</span> </span>&#123;</span><br><span class="line">        len = N - blacklist.length;</span><br><span class="line">        b = blacklist;</span><br><span class="line">        Arrays.sort(b);</span><br><span class="line">        rand = <span class="keyword">new</span> Random();</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    <span class="function"><span class="keyword">public</span> <span class="keyword">int</span> <span class="title">pick</span><span class="params">()</span> </span>&#123;</span><br><span class="line">        <span class="keyword">int</span> index = rand.nextInt(len);</span><br><span class="line">        <span class="keyword">int</span> lo = -<span class="number">1</span>, hi = b.length - <span class="number">1</span>;</span><br><span class="line">        <span class="keyword">while</span> (lo &lt; hi) &#123;</span><br><span class="line">            <span class="keyword">int</span> mid = (lo + hi + <span class="number">1</span>) &gt;&gt;&gt; <span class="number">1</span>;</span><br><span class="line">            <span class="keyword">int</span> guess = index + mid + <span class="number">1</span>;</span><br><span class="line">            <span class="keyword">if</span> (guess &gt; b[mid]) lo = mid;</span><br><span class="line">            <span class="keyword">else</span> hi = mid - <span class="number">1</span>;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> index + lo + <span class="number">1</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+</div>
+
+
+
+
+<script src="/js/book-post.js"></script>
+
+        </div>
+      </div>
+      <div class="column col-2 hide-lg">
+        <div class="book-post-info">
+  
+    <div class="book-post-meta">
+
+  <div class="author">
+
+    <!-- Author image -->
+    <div class="author-img">
+      
+        <figure
+          class="avatar avatar-lg"
+          data-initial="S"
+          style="background-color: #3b4351;">
+        </figure>
+      
+    </div>
+
+    <!-- Author title -->
+    <div class="author-title">
+      <div>SodaCorsair</div>
+      <div>2020-07-23</div>
+    </div>
+  </div>
+
+  
+
+  <div class="divider"></div>
+</div>
+  
+
+  <div class="book-tocbot">
+</div>
+<div class="book-tocbot-menu">
+  <a class="book-toc-expand" onclick="expand_toc()">Expand all</a>
+  <a onclick="go_top()">Back to top</a>
+  <a onclick="go_bottom()">Go to bottom</a>
+</div>
+
+
+<script src="/js/book-toc.js"></script>
+
+</div>
+      </div>
+    </div>
+  </div>
+  
+  <a class="off-canvas-overlay" onclick="hide_canvas()"></a>
+</div>
+
+</body>
+</html>
+
+
+<script src="/js/book.js"></script>

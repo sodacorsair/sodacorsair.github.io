@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SodaCorsair</title>
+  <meta name="description" content="Personal homepage of SodaCorsair (@sodacorsair)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Source Serif 4"', '"EB Garamond"', 'Georgia', '"Times New Roman"', 'serif'],
+            display: ['"EB Garamond"', '"Source Serif 4"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          colors: {
+            paper: '#FAF9F6',
+            ink: '#1C1B19',
+            muted: '#59554E',
+            crimson: '#8C1D18',
+            rule: '#E4E0D8',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: "Source Serif 4", "EB Garamond", Georgia, "Times New Roman", serif;
+      background-color: #FAF9F6;
+      color: #1C1B19;
+      -webkit-font-smoothing: antialiased;
+      font-size: 16.5px;
+      line-height: 1.72;
+    }
+    html.dark body {
+      background-color: #161513;
+      color: #E7E3DC;
+    }
+    h1, h2, h3, .font-display {
+      font-family: "EB Garamond", "Source Serif 4", Georgia, serif;
+    }
+    a.scholar-link {
+      color: #8C1D18;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(140, 29, 24, 0.28);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    a.scholar-link:hover {
+      border-bottom-color: #8C1D18;
+    }
+    html.dark a.scholar-link {
+      color: #E08A7E;
+      border-bottom-color: rgba(224, 138, 126, 0.35);
+    }
+    html.dark a.scholar-link:hover {
+      border-bottom-color: #E08A7E;
+    }
+    .page-section {
+      display: none;
+    }
+    .page-section.active {
+      display: block;
+      animation: fadeIn 0.16s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .bracket-btn {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 0.875rem;
+      color: #8C1D18;
+      transition: opacity 0.15s ease;
+    }
+    .bracket-btn:hover {
+      text-decoration: underline;
+    }
+    html.dark .bracket-btn {
+      color: #E08A7E;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden">
+  <!-- Classic Academic Top Navigation -->
+  <header class="sticky top-0 z-40 bg-[#FAF9F6]/95 dark:bg-[#161513]/95 backdrop-blur border-b border-[#E4E0D8] dark:border-[#2C2A26]">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#/home" data-page="home" class="nav-route font-display text-xl sm:text-2xl font-medium tracking-tight text-[#1C1B19] dark:text-[#F2EFE9] hover:text-[#8C1D18] dark:hover:text-[#E08A7E] transition-colors">
+        SodaCorsair
+      </a>
+
+      <nav class="hidden md:flex items-center gap-5 text-[15px]" aria-label="Primary Navigation">
+        <a href="#/home" data-page="home" class="nav-route nav-link pb-0.5 border-b-2 border-[#8C1D18] dark:border-[#E08A7E] text-[#1C1B19] dark:text-[#F2EFE9] font-medium transition-colors">About</a>
+        <a href="#/experience" data-page="experience" class="nav-route nav-link pb-0.5 border-b-2 border-transparent text-[#59554E] dark:text-[#A8A299] hover:text-[#1C1B19] dark:hover:text-[#F2EFE9] transition-colors">Experience</a>
+        <a href="#/publications" data-page="publications" class="nav-route nav-link pb-0.5 border-b-2 border-transparent text-[#59554E] dark:text-[#A8A299] hover:text-[#1C1B19] dark:hover:text-[#F2EFE9] transition-colors">Publications</a>
+        <a href="#/contact" data-page="contact" class="nav-route nav-link pb-0.5 border-b-2 border-transparent text-[#59554E] dark:text-[#A8A299] hover:text-[#1C1B19] dark:hover:text-[#F2EFE9] transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="theme-toggle" type="button" aria-label="Toggle theme" class="text-xs tracking-wide uppercase text-[#59554E] dark:text-[#A8A299] hover:text-[#1C1B19] dark:hover:text-[#F2EFE9] border border-[#DDD8CE] dark:border-[#32302B] px-2.5 py-1 rounded transition-colors">
+          <span class="dark:hidden">Dark</span>
+          <span class="hidden dark:inline">Light</span>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" class="md:hidden text-sm text-[#59554E] dark:text-[#A8A299] border border-[#DDD8CE] dark:border-[#32302B] px-2.5 py-1 rounded">
+          Menu
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-[#E4E0D8] dark:border-[#2C2A26] bg-[#FAF9F6] dark:bg-[#161513] px-5 py-3 space-y-2 text-[15px]">
+      <a href="#/home" data-page="home" class="nav-route mobile-nav-link block py-1 text-[#1C1B19] dark:text-[#F2EFE9]">About</a>
+      <a href="#/experience" data-page="experience" class="nav-route mobile-nav-link block py-1 text-[#59554E] dark:text-[#A8A299]">Experience</a>
+      <a href="#/publications" data-page="publications" class="nav-route mobile-nav-link block py-1 text-[#59554E] dark:text-[#A8A299]">Publications</a>
+      <a href="#/contact" data-page="contact" class="nav-route mobile-nav-link block py-1 text-[#59554E] dark:text-[#A8A299]">Contact</a>
+    </div>
+  </header>
+
+  <!-- Main Academic Content Column -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-5 sm:px-6 py-10 sm:py-14">
+
+    <!-- ==================== PAGE 1: ABOUT (HOME) ==================== -->
+    <section id="page-home" class="page-section active">
+      <div class="pb-8 border-b border-[#E4E0D8] dark:border-[#2C2A26]">
+        <h1 class="font-display text-4xl sm:text-[42px] font-medium text-[#1C1B19] dark:text-[#F5F2EC] leading-tight">
+          SodaCorsair
+        </h1>
+        <p class="mt-2 text-base italic text-[#59554E] dark:text-[#A8A299]">
+          Software Engineer &amp; AI Systems Researcher · San Francisco Bay Area
+        </p>
+        <p class="mt-1 text-sm text-[#59554E] dark:text-[#A8A299]">
+          M.S. Candidate in Information Studies, Trine University · Formerly Microsoft (2020–2025)
+        </p>
+
+        <div class="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[15px]">
+          <a href="https://github.com/sodacorsair" target="_blank" rel="noopener noreferrer" class="scholar-link">GitHub</a>
+          <span class="text-[#B5AFA5]">·</span>
+          <a href="https://www.linkedin.com/in/haisheng-lian/" target="_blank" rel="noopener noreferrer" class="scholar-link">LinkedIn</a>
+          <span class="text-[#B5AFA5]">·</span>
+          <a href="https://scholar.google.com/citations?user=Gi1FZqIAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="scholar-link">Google Scholar</a>
+          <span class="text-[#B5AFA5]">·</span>
+          <button id="open-cv-btn" type="button" class="bracket-btn">Curriculum Vitae</button>
+        </div>
+      </div>
+
+      <!-- Biography -->
+      <div class="py-8 space-y-4 text-[#262421] dark:text-[#DCD7CE]">
+        <p>
+          I am a software engineer and researcher working at the intersection of <strong>AI agents &amp; AI infrastructure</strong>, <strong>cloud &amp; distributed systems</strong>, and <strong>recursive self-improvement (RSI)</strong>. My work focuses on building reliable, scalable AI systems grounded in production-scale systems engineering.
+        </p>
+        <p>
+          From 2020 to 2025, I served as a Software Engineer II at <strong>Microsoft</strong>, where I engineered datacenter automation services managing over 700,000 production nodes alongside multi-agent SRE orchestration and GenAI diagnostic platforms. Previously, I worked as a Software Engineer at <strong>Konka Group</strong> (2018–2020).
+        </p>
+        <p>
+          I am completing my M.S. in Information Studies at <strong>Trine University</strong> (expected December 2026) and hold a B.S. in Materials Science from <strong>Sun Yat-sen University</strong>.
+        </p>
+      </div>
+
+      <!-- Research Interests -->
+      <div class="py-6 border-t border-[#E4E0D8] dark:border-[#2C2A26]">
+        <h2 class="font-display text-2xl font-medium text-[#1C1B19] dark:text-[#F5F2EC] mb-3">Research &amp; Engineering Interests</h2>
+        <ul class="list-disc pl-5 space-y-1.5 text-[15.5px] text-[#35322E] dark:text-[#CFCAC0]">
+          <li><strong>AI Agents &amp; AI Infra:</strong> Multi-agent orchestration, agent runtime and serving infrastructure, hybrid retrieval (BM25 / RRF), and production agent evaluation.</li>
+          <li><strong>Cloud &amp; Distributed Systems:</strong> Large-scale resource orchestration, datacenter lifecycle automation, and fault-tolerant microservices.</li>
+          <li><strong>RSI:</strong> Recursive self-improvement mechanisms, automated evaluation-and-refinement loops, and self-improving agent harnesses.</li>
+        </ul>
+      </div>
+
+      <!-- Selected Updates / News -->
+      <div class="py-6 border-t border-[#E4E0D8] dark:border-[#2C2A26]">
+        <h2 class="font-display text-2xl font-medium text-[#1C1B19] dark:text-[#F5F2EC] mb-3">Highlights</h2>
+        <dl class="space-y-2.5 text-[15px]">
+          <div class="flex flex-col sm:flex-row sm:gap-5">
+            <dt class="w-28 shrink-0 text-[#6B665D] dark:text-[#9A948A] italic">Dec 2026</dt>
+            <dd class="text-[#262421] dark:text-[#DCD7CE]">Expected completion of M.S. in Information Studies at Trine University.</dd>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:gap-5">
+            <dt class="w-28 shrink-0 text-[#6B665D] dark:text-[#9A948A] italic">2020–2025</dt>
+            <dd class="text-[#262421] dark:text-[#DCD7CE]">Five years at Microsoft.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: EXPERIENCE & CV ==================== -->
+    <section id="page-experience" class="page-section">
+      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 pb-5 border-b border-[#E4E0D8] dark:border-[#2C2A26]">
+        <div>
+          <h1 class="font-display text-3xl sm:text-4xl font-medium text-[#1C1B19] dark:text-[#F5F2EC]">Experience &amp; Education</h1>
+          <p class="mt-1 text-sm italic text-[#59554E] dark:text-[#A8A299]">Industry engineering background and academic training.</p>
+        </div>
+        <button id="exp-cv-btn" type="button" class="bracket-btn self-start sm:self-auto">[Print / Export CV]</button>
+      </div>
+
+      <!-- Subtle Text Filter -->
+      <div id="exp-filters" class="mt-5 flex items-center gap-5 text-sm border-b border-[#E4E0D8] dark:border-[#2C2A26] pb-3">
+        <button type="button" data-filter="all" class="exp-tab font-medium text-[#8C1D18] dark:text-[#E08A7E] underline underline-offset-4">All</button>
+        <button type="button" data-filter="industry" class="exp-tab text-[#59554E] dark:text-[#A8A299] hover:text-[#1C1B19] dark:hover:text-[#F2EFE9]">Industry</button>
+        <button type="button" data-filter="education" class="exp-tab text-[#59554E] dark:text-[#A8A299] hover:text-[#1C1B19] dark:hover:text-[#F2EFE9]">Education</button>
+      </div>
+
+      <div id="timeline-list" class="divide-y divide-[#E4E0D8] dark:divide-[#2C2A26]"></div>
+    </section>
+
+    <!-- ==================== PAGE 4: PUBLICATIONS ==================== -->
+    <section id="page-publications" class="page-section">
+      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 pb-5 border-b border-[#E4E0D8] dark:border-[#2C2A26]">
+        <div>
+          <h1 class="font-display text-3xl sm:text-4xl font-medium text-[#1C1B19] dark:text-[#F5F2EC]">Publications</h1>
+          <p class="mt-1 text-sm italic text-[#59554E] dark:text-[#A8A299]">9 peer-reviewed journal articles · 228+ citations on Google Scholar.</p>
+        </div>
+        <a href="https://scholar.google.com/citations?user=Gi1FZqIAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="scholar-link text-sm self-start sm:self-auto">Google Scholar Profile</a>
+      </div>
+
+      <div class="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E4E0D8] dark:border-[#2C2A26] pb-4">
+        <div id="pub-filters" class="flex flex-wrap items-center gap-4 text-sm">
+          <button type="button" data-filter="all" class="pub-tab font-medium text-[#8C1D18] dark:text-[#E08A7E] underline underline-offset-4">All (9)</button>
+          <button type="button" data-filter="first" class="pub-tab text-[#59554E] dark:text-[#A8A299] hover:text-[#1C1B19] dark:hover:text-[#F2EFE9]">First Author (3)</button>
+          <button type="button" data-filter="cloud" class="pub-tab text-[#59554E] dark:text-[#A8A299] hover:text-[#1C1B19] dark:hover:text-[#F2EFE9]">Cloud &amp; Security</button>
+          <button type="button" data-filter="fl" class="pub-tab text-[#59554E] dark:text-[#A8A299] hover:text-[#1C1B19] dark:hover:text-[#F2EFE9]">Federated Learning</button>
+          <button type="button" data-filter="ml" class="pub-tab text-[#59554E] dark:text-[#A8A299] hover:text-[#1C1B19] dark:hover:text-[#F2EFE9]">RL &amp; Graph</button>
+        </div>
+        <input id="pub-search" type="text" placeholder="Filter publications..." class="w-full sm:w-52 px-2.5 py-1 text-sm bg-transparent border-b border-[#CFC9BE] dark:border-[#3D3A34] text-[#1C1B19] dark:text-[#F2EFE9] placeholder:text-[#8E887E] placeholder:italic focus:outline-none focus:border-[#8C1D18] dark:focus:border-[#E08A7E]" />
+      </div>
+
+      <div id="pub-count-bar" class="mt-3 text-xs italic text-[#6B665D] dark:text-[#9A948A]">Showing 9 of 9 publications</div>
+      <ol id="publications-list" class="mt-2 divide-y divide-[#E4E0D8] dark:divide-[#2C2A26]"></ol>
+    </section>
+
+    <!-- ==================== PAGE 6: CONTACT ==================== -->
+    <section id="page-contact" class="page-section">
+      <div class="pb-5 border-b border-[#E4E0D8] dark:border-[#2C2A26]">
+        <h1 class="font-display text-3xl sm:text-4xl font-medium text-[#1C1B19] dark:text-[#F5F2EC]">Contact</h1>
+        <p class="mt-1 text-sm italic text-[#59554E] dark:text-[#A8A299]">Open to discussions on Applied AI, Distributed Systems roles, and PhD research collaborations.</p>
+      </div>
+
+      <dl class="mt-6 space-y-4 text-[15.5px]">
+        <div class="flex flex-col sm:flex-row sm:gap-6">
+          <dt class="w-36 shrink-0 font-semibold text-[#1C1B19] dark:text-[#F2EFE9]">Location</dt>
+          <dd class="text-[#35322E] dark:text-[#CFCAC0]">San Francisco Bay Area</dd>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:gap-6">
+          <dt class="w-36 shrink-0 font-semibold text-[#1C1B19] dark:text-[#F2EFE9]">GitHub</dt>
+          <dd>
+            <a href="https://github.com/sodacorsair" target="_blank" rel="noopener noreferrer" class="scholar-link">github.com/sodacorsair</a>
+            <button id="copy-profile-url" type="button" class="bracket-btn ml-3">[Copy URL]</button>
+          </dd>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:gap-6">
+          <dt class="w-36 shrink-0 font-semibold text-[#1C1B19] dark:text-[#F2EFE9]">LinkedIn</dt>
+          <dd><a href="https://www.linkedin.com/in/haisheng-lian/" target="_blank" rel="noopener noreferrer" class="scholar-link">linkedin.com/in/haisheng-lian</a></dd>
+        </div>
+      </dl>
+    </section>
+
+  </main>
+
+  <!-- Minimal Academic Footer -->
+  <footer class="border-t border-[#E4E0D8] dark:border-[#2C2A26] py-6 text-xs text-[#7A746A] dark:text-[#8E887E]">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>© 2026 SodaCorsair · sodacorsair.github.io</span>
+      <span class="italic">Last updated December 2026</span>
+    </div>
+  </footer>
+
+  <!-- CV Modal -->
+  <div id="cv-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/45" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
+    <div class="w-full max-w-md border border-[#D8D3C8] dark:border-[#32302B] bg-[#FAF9F6] dark:bg-[#1B1A17] shadow-xl">
+      <div class="px-6 py-4 border-b border-[#E4E0D8] dark:border-[#2C2A26] flex items-center justify-between">
+        <h3 id="cv-modal-title" class="font-display text-2xl font-medium text-[#1C1B19] dark:text-[#F5F2EC]">Curriculum Vitae</h3>
+        <button id="close-cv-modal" type="button" class="bracket-btn">[Close]</button>
+      </div>
+      <div class="p-6 space-y-4 text-[15px] text-[#35322E] dark:text-[#CFCAC0]">
+        <p>
+          When deploying to <span class="font-mono text-xs">sodacorsair.github.io</span>, place your compiled <span class="font-mono text-xs">cv.pdf</span> or <span class="font-mono text-xs">resume.pdf</span> in the repository root to link it directly from this page.
+        </p>
+        <div class="flex items-center justify-end gap-4 pt-2 text-sm">
+          <button id="print-cv-btn" type="button" class="bracket-btn">[Print Current Page]</button>
+          <a href="https://www.linkedin.com/in/haisheng-lian/" target="_blank" rel="noopener noreferrer" class="scholar-link">View LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2 border border-[#D8D3C8] dark:border-[#32302B] bg-[#1C1B19] dark:bg-[#F5F2EC] text-[#FAF9F6] dark:text-[#1C1B19] text-xs shadow-md opacity-0 translate-y-2 pointer-events-none transition-all duration-200"></div>
+
+  <script>
+    const PAGES = ['home', 'experience', 'publications', 'contact'];
+
+    const TIMELINE_DATA = [
+      {
+        id: 'msft',
+        type: 'industry',
+        period: 'Jun 2020 – Jul 2025',
+        role: 'Software Engineer II',
+        org: 'Microsoft',
+        summary: 'Designed and operated large-scale datacenter automation services and multi-agent SRE orchestration platforms across hundreds of thousands of production nodes.',
+        highlights: [
+          'Architected Fleet Assistant, a Hub-and-Spoke multi-agent SRE system using LangGraph, Semantic Kernel, and hybrid BM25/n-gram/RRF retrieval.',
+          'Built OpsGenesis GenAI diagnostic copilot and React/TypeScript operational portal over Geneva and Azure Data Explorer.',
+          'Engineered cloud lifecycle automation: APS across 700k+ nodes (AKS & Service Bus), metadata pipeline for 60k+ racks and 1M+ assets, and database migration across 2,400+ clusters.'
+        ]
+      },
+      {
+        id: 'trine',
+        type: 'education',
+        period: 'Expected Dec 2026',
+        role: 'M.S. in Information Studies',
+        org: 'Trine University',
+        summary: 'Graduate study and research spanning AI systems, cloud computing, federated learning, and data-driven decision systems.',
+        highlights: [
+          'Co-authored peer-reviewed publications on federated learning, explainable cloud evaluation, and zero-trust anomaly detection.'
+        ]
+      },
+      {
+        id: 'konka',
+        type: 'industry',
+        period: 'Jul 2018 – Jun 2020',
+        role: 'Software Engineer',
+        org: 'Konka Group',
+        summary: 'Developed and maintained production backend services and data workflows supporting consumer platform operations.',
+        highlights: [
+          'Delivered reliable backend APIs and system integrations across cross-functional engineering teams.'
+        ]
+      },
+      {
+        id: 'sysu',
+        type: 'education',
+        period: 'Sep 2014 – Jun 2018',
+        role: 'B.S. in Materials Science',
+        org: 'Sun Yat-sen University',
+        summary: 'Undergraduate training in physical sciences, quantitative modeling, and analytical problem solving.',
+        highlights: [
+          'Built a first-principles scientific foundation applied to distributed systems engineering and machine learning research.'
+        ]
+      }
+    ];
+
+    const PUBLICATIONS_DATA = [
+      {
+        id: 'pub-2026-aml',
+        year: 2026,
+        title: 'A Comparative Evaluation of Graph Representation Strategies for Anti-Money-Laundering Transaction Classification on a Public Synthetic Benchmark',
+        authors: 'J Fan, H Lian',
+        venue: 'Annals of Applied Sciences, 7(1)',
+        citations: null,
+        firstAuthor: false,
+        topic: 'ml',
+        url: 'https://scholar.google.com/citations?user=Gi1FZqIAAAAJ&hl=en',
+        bibtex: `@article{fan2026comparative,\n  title={A Comparative Evaluation of Graph Representation Strategies for Anti-Money-Laundering Transaction Classification on a Public Synthetic Benchmark},\n  author={Fan, Jiayan and Lian, Haisheng},\n  journal={Annals of Applied Sciences},\n  volume={7},\n  number={1},\n  year={2026}\n}`
+      },
+      {
+        id: 'pub-2025-zerotrust',
+        year: 2025,
+        title: 'AI-Powered Anomaly Detection in Cloud Environments: A Lightweight Security Framework under Zero Trust Architecture',
+        authors: 'H Lian, X Wang, C Zhang',
+        venue: 'Academia Nexus Journal, 4(2)',
+        citations: 10,
+        firstAuthor: true,
+        topic: 'cloud',
+        url: 'https://scholar.google.com/citations?user=Gi1FZqIAAAAJ&hl=en',
+        bibtex: `@article{lian2025ai,\n  title={AI-Powered Anomaly Detection in Cloud Environments: A Lightweight Security Framework under Zero Trust Architecture},\n  author={Lian, Haisheng and Wang, X and Zhang, C},\n  journal={Academia Nexus Journal},\n  volume={4},\n  number={2},\n  year={2025}\n}`
+      },
+      {
+        id: 'pub-2025-radar',
+        year: 2025,
+        title: 'A Low-Complexity Joint Angle Estimation Algorithm for Weather Radar Echo Signals Based on Modified ESPRIT',
+        authors: 'C Chen, Z Zhang, H Lian',
+        venue: 'Journal of Industrial Engineering and Applied Science, 3(2), 33–43',
+        citations: 16,
+        firstAuthor: false,
+        topic: 'ml',
+        url: 'https://scholar.google.com/citations?user=Gi1FZqIAAAAJ&hl=en',
+        bibtex: `@article{chen2025low,\n  title={A Low-Complexity Joint Angle Estimation Algorithm for Weather Radar Echo Signals Based on Modified ESPRIT},\n  author={Chen, C and Zhang, Z and Lian, Haisheng},\n  journal={Journal of Industrial Engineering and Applied Science},\n  volume={3},\n  number={2},\n  pages={33--43},\n  year={2025}\n}`
+      },
+      {
+        id: 'pub-2024-fl-cloud',
+        year: 2024,
+        title: 'Privacy-Preserving AI Analytics in Cloud Computing: A Federated Learning Approach for Cross-Organizational Data Collaboration',
+        authors: 'J Fan, H Lian, W Liu',
+        venue: 'Spectrum of Research, 4(2)',
+        citations: 58,
+        firstAuthor: false,
+        topic: 'fl',
+        url: 'https://spectrumofresearch.com/index.php/sr/article/view/15',
+        bibtex: `@article{fan2024privacy,\n  title={Privacy-Preserving AI Analytics in Cloud Computing: A Federated Learning Approach for Cross-Organizational Data Collaboration},\n  author={Fan, Jiayan and Lian, Haisheng and Liu, Wenbo},\n  journal={Spectrum of Research},\n  volume={4},\n  number={2},\n  year={2024}\n}`
+      },
+      {
+        id: 'pub-2024-fl-health',
+        year: 2024,
+        title: 'A Privacy-Preserving Federated Learning Framework for Healthcare Big Data Analytics in Multi-Cloud Environments',
+        authors: 'H Zhang, E Feng, H Lian',
+        venue: 'Spectrum of Research, 4(1)',
+        citations: 22,
+        firstAuthor: false,
+        topic: 'fl',
+        url: 'https://scholar.google.com/citations?user=Gi1FZqIAAAAJ&hl=en',
+        bibtex: `@article{zhang2024privacy,\n  title={A Privacy-Preserving Federated Learning Framework for Healthcare Big Data Analytics in Multi-Cloud Environments},\n  author={Zhang, H and Feng, Enmiao and Lian, Haisheng},\n  journal={Spectrum of Research},\n  volume={4},\n  number={1},\n  year={2024}\n}`
+      },
+      {
+        id: 'pub-2024-lifecycle',
+        year: 2024,
+        title: 'Intelligent Data Lifecycle Management in Cloud Storage: An AI-Driven Approach to Optimize Cost and Performance',
+        authors: 'H Lian, T Mo, C Zhang',
+        venue: 'Academia Nexus Journal, 3(3)',
+        citations: 17,
+        firstAuthor: true,
+        topic: 'cloud',
+        url: 'https://scholar.google.com/citations?user=Gi1FZqIAAAAJ&hl=en',
+        bibtex: `@article{lian2024intelligent,\n  title={Intelligent Data Lifecycle Management in Cloud Storage: An AI-Driven Approach to Optimize Cost and Performance},\n  author={Lian, Haisheng and Mo, T and Zhang, C},\n  journal={Academia Nexus Journal},\n  volume={3},\n  number={3},\n  year={2024}\n}`
+      },
+      {
+        id: 'pub-2024-trustlens',
+        year: 2024,
+        title: 'CloudTrustLens: An Explainable AI Framework for Transparent Service Evaluation and Selection in Multi-Provider Cloud Markets',
+        authors: 'E Feng, H Lian, C Cheng',
+        venue: 'Journal of Computing Innovations and Applications, 2(2), 21–32',
+        citations: 13,
+        firstAuthor: false,
+        topic: 'cloud',
+        url: 'https://ciascholar.org/index.php/jcia/article/view/16/16',
+        bibtex: `@article{feng2024cloudtrustlens,\n  title={CloudTrustLens: An Explainable AI Framework for Transparent Service Evaluation and Selection in Multi-Provider Cloud Markets},\n  author={Feng, Enmiao and Lian, Haisheng and Cheng, C},\n  journal={Journal of Computing Innovations and Applications},\n  volume={2},\n  number={2},\n  pages={21--32},\n  year={2024}\n}`
+      },
+      {
+        id: 'pub-2023-hft-rl',
+        year: 2023,
+        title: 'Anomaly Pattern Recognition and Risk Control in High-Frequency Trading Using Reinforcement Learning',
+        authors: 'W Liu, G Rao, H Lian',
+        venue: 'Journal of Computing Innovations and Applications, 1(2), 47–58',
+        citations: 67,
+        firstAuthor: false,
+        topic: 'ml',
+        url: 'https://scholar.google.com/citations?user=Gi1FZqIAAAAJ&hl=en',
+        bibtex: `@article{liu2023anomaly,\n  title={Anomaly Pattern Recognition and Risk Control in High-Frequency Trading Using Reinforcement Learning},\n  author={Liu, Wenbo and Rao, G and Lian, Haisheng},\n  journal={Journal of Computing Innovations and Applications},\n  volume={1},\n  number={2},\n  pages={47--58},\n  year={2023}\n}`
+      },
+      {
+        id: 'pub-2023-orchestration',
+        year: 2023,
+        title: 'Dynamic Resource Orchestration for Cloud Applications through AI-Driven Workload Prediction and Analysis',
+        authors: 'H Lian, P Li, G Wang',
+        venue: 'Artificial Intelligence and Machine Learning Review, 4(4), 1–14',
+        citations: 25,
+        firstAuthor: true,
+        topic: 'cloud',
+        url: 'https://scipublication.com/index.php/AIMLR/article/view/169',
+        bibtex: `@article{lian2023dynamic,\n  title={Dynamic Resource Orchestration for Cloud Applications through AI-Driven Workload Prediction and Analysis},\n  author={Lian, Haisheng and Li, Pengfei and Wang, Gaike},\n  journal={Artificial Intelligence and Machine Learning Review},\n  volume={4},\n  number={4},\n  pages={1--14},\n  year={2023}\n}`
+      }
+    ];
+
+    const state = {
+      page: 'home',
+      expFilter: 'all',
+      projFilter: 'all',
+      pubFilter: 'all',
+      pubSearch: ''
+    };
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+      }, 2200);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Unable to copy automatically.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function navigateTo(pageName, updateHash = true) {
+      const target = PAGES.includes(pageName) ? pageName : 'home';
+      state.page = target;
+
+      PAGES.forEach(p => {
+        const el = document.getElementById(`page-${p}`);
+        if (el) el.classList.toggle('active', p === target);
+      });
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const active = link.dataset.page === target;
+        link.className = active
+          ? 'nav-route nav-link pb-0.5 border-b-2 border-[#8C1D18] dark:border-[#E08A7E] text-[#1C1B19] dark:text-[#F2EFE9] font-medium transition-colors'
+          : 'nav-route nav-link pb-0.5 border-b-2 border-transparent text-[#59554E] dark:text-[#A8A299] hover:text-[#1C1B19] dark:hover:text-[#F2EFE9] transition-colors';
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        const active = link.dataset.page === target;
+        link.className = active
+          ? 'nav-route mobile-nav-link block py-1 font-medium text-[#8C1D18] dark:text-[#E08A7E]'
+          : 'nav-route mobile-nav-link block py-1 text-[#59554E] dark:text-[#A8A299]';
+      });
+
+      document.getElementById('mobile-menu').classList.add('hidden');
+      if (updateHash && window.location.hash !== `#/${target}`) {
+        window.location.hash = `#/${target}`;
+      }
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function getPageFromHash() {
+      const h = (window.location.hash || '').replace(/^#\/?/, '').trim();
+      return PAGES.includes(h) ? h : 'home';
+    }
+
+    function formatAuthors(authors) {
+      return authors.replace(/H Lian/g, '<strong class="text-[#1C1B19] dark:text-[#F5F2EC] font-semibold">H Lian</strong>');
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById('timeline-list');
+      const items = TIMELINE_DATA.filter(item => state.expFilter === 'all' || item.type === state.expFilter);
+      container.innerHTML = items.map(item => `
+        <article class="py-6">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+            <div>
+              <h3 class="font-display text-2xl font-medium text-[#1C1B19] dark:text-[#F5F2EC]">${item.org}</h3>
+              <div class="text-[15.5px] italic text-[#59554E] dark:text-[#A8A299]">${item.role}</div>
+            </div>
+            <span class="text-sm italic text-[#6B665D] dark:text-[#9A948A] shrink-0">${item.period}</span>
+          </div>
+          <p class="mt-2.5 text-[15.5px] text-[#262421] dark:text-[#DCD7CE]">${item.summary}</p>
+        </article>
+      `).join('');
+    }
+
+    function renderPublications() {
+      const container = document.getElementById('publications-list');
+      const countBar = document.getElementById('pub-count-bar');
+      const q = state.pubSearch.trim().toLowerCase();
+
+      const items = PUBLICATIONS_DATA.filter(pub => {
+        const matchesFilter =
+          state.pubFilter === 'all' ||
+          (state.pubFilter === 'first' && pub.firstAuthor) ||
+          pub.topic === state.pubFilter;
+        const matchesSearch =
+          !q ||
+          pub.title.toLowerCase().includes(q) ||
+          pub.venue.toLowerCase().includes(q) ||
+          pub.authors.toLowerCase().includes(q) ||
+          String(pub.year).includes(q);
+        return matchesFilter && matchesSearch;
+      });
+
+      countBar.textContent = `Showing ${items.length} of ${PUBLICATIONS_DATA.length} publications`;
+
+      if (items.length === 0) {
+        container.innerHTML = `<li class="py-8 italic text-sm text-[#6B665D] dark:text-[#9A948A]">No publications match your current filter.</li>`;
+        return;
+      }
+
+      container.innerHTML = items.map((pub, idx) => `
+        <li class="py-5">
+          <div class="flex items-baseline gap-3">
+            <span class="text-xs font-mono text-[#857F75] shrink-0">[${items.length - idx}]</span>
+            <div class="flex-1">
+              <div class="text-[16px] font-medium text-[#1C1B19] dark:text-[#F5F2EC] leading-snug">
+                <a href="${pub.url}" target="_blank" rel="noopener noreferrer" class="hover:text-[#8C1D18] dark:hover:text-[#E08A7E] transition-colors">${pub.title}</a>
+              </div>
+              <div class="mt-1 text-[14.5px] text-[#35322E] dark:text-[#CFCAC0]">
+                ${formatAuthors(pub.authors)} (${pub.year}). <em>${pub.venue}</em>.${pub.citations !== null ? ` <span class="text-[#6B665D] dark:text-[#9A948A]">(${pub.citations} citations)</span>` : ''}
+              </div>
+              <div class="mt-1.5 flex items-center gap-3 text-sm">
+                <a href="${pub.url}" target="_blank" rel="noopener noreferrer" class="bracket-btn">[Paper]</a>
+                <button type="button" data-bib-id="${pub.id}" class="copy-bib-btn bracket-btn">[BibTeX]</button>
+                ${pub.firstAuthor ? `<span class="text-xs italic text-[#6B665D] dark:text-[#9A948A]">First Author</span>` : ''}
+              </div>
+            </div>
+          </div>
+        </li>
+      `).join('');
+    }
+
+    function closeModal(modalEl) {
+      modalEl.classList.add('hidden');
+      modalEl.classList.remove('flex');
+    }
+
+    function openCvModal() {
+      const modal = document.getElementById('cv-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function initTheme() {
+      let saved = 'light';
+      try {
+        saved = localStorage.getItem('hl-theme-v3') || 'light';
+      } catch (e) {}
+      document.documentElement.classList.toggle('dark', saved === 'dark');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderTimeline();
+      renderPublications();
+      navigateTo(getPageFromHash(), false);
+
+      window.addEventListener('hashchange', () => {
+        navigateTo(getPageFromHash(), false);
+      });
+
+      document.addEventListener('click', (e) => {
+        const routeEl = e.target.closest('.nav-route');
+        if (!routeEl) return;
+        const page = routeEl.dataset.page;
+        if (page) {
+          e.preventDefault();
+          navigateTo(page, true);
+        }
+      });
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('hl-theme-v3', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      });
+
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+      });
+
+      document.getElementById('exp-filters').addEventListener('click', (e) => {
+        const btn = e.target.closest('.exp-tab');
+        if (!btn) return;
+        state.expFilter = btn.dataset.filter;
+        document.querySelectorAll('.exp-tab').forEach(b => {
+          const active = b === btn;
+          b.className = active
+            ? 'exp-tab font-medium text-[#8C1D18] dark:text-[#E08A7E] underline underline-offset-4'
+            : 'exp-tab text-[#59554E] dark:text-[#A8A299] hover:text-[#1C1B19] dark:hover:text-[#F2EFE9]';
+        });
+        renderTimeline();
+      });
+
+      document.getElementById('pub-filters').addEventListener('click', (e) => {
+        const btn = e.target.closest('.pub-tab');
+        if (!btn) return;
+        state.pubFilter = btn.dataset.filter;
+        document.querySelectorAll('.pub-tab').forEach(b => {
+          const active = b === btn;
+          b.className = active
+            ? 'pub-tab font-medium text-[#8C1D18] dark:text-[#E08A7E] underline underline-offset-4'
+            : 'pub-tab text-[#59554E] dark:text-[#A8A299] hover:text-[#1C1B19] dark:hover:text-[#F2EFE9]';
+        });
+        renderPublications();
+      });
+
+      document.getElementById('pub-search').addEventListener('input', (e) => {
+        state.pubSearch = e.target.value;
+        renderPublications();
+      });
+
+      document.getElementById('publications-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('.copy-bib-btn');
+        if (!btn) return;
+        const pub = PUBLICATIONS_DATA.find(p => p.id === btn.dataset.bibId);
+        if (pub) copyText(pub.bibtex, 'BibTeX copied to clipboard.');
+      });
+
+      document.getElementById('copy-profile-url').addEventListener('click', () => {
+        copyText('https://github.com/sodacorsair', 'GitHub URL copied.');
+      });
+
+      const cvModal = document.getElementById('cv-modal');
+
+      document.getElementById('open-cv-btn').addEventListener('click', openCvModal);
+      document.getElementById('exp-cv-btn').addEventListener('click', openCvModal);
+      document.getElementById('close-cv-modal').addEventListener('click', () => closeModal(cvModal));
+      cvModal.addEventListener('click', (e) => { if (e.target === cvModal) closeModal(cvModal); });
+
+      document.getElementById('print-cv-btn').addEventListener('click', () => {
+        closeModal(cvModal);
+        window.print();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeModal(cvModal);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

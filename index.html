@@ -91,14 +91,14 @@
   <!-- Classic Academic Top Navigation -->
   <header class="sticky top-0 z-40 bg-[#FAF9F6]/95 dark:bg-[#161513]/95 backdrop-blur border-b border-[#E4E0D8] dark:border-[#2C2A26]">
     <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#/home" data-page="home" class="nav-route font-display text-xl sm:text-2xl font-medium tracking-tight text-[#1C1B19] dark:text-[#F2EFE9] hover:text-[#8C1D18] dark:hover:text-[#E08A7E] transition-colors">
+      <a href="#/home" data-page="home" class="nav-route whitespace-nowrap shrink-0 font-display text-xl sm:text-2xl font-medium tracking-tight text-[#1C1B19] dark:text-[#F2EFE9] hover:text-[#8C1D18] dark:hover:text-[#E08A7E] transition-colors">
         SodaCorsair
       </a>
 
       <nav class="hidden md:flex items-center gap-5 text-[15px]" aria-label="Primary Navigation">
         <a href="#/home" data-page="home" class="nav-route nav-link pb-0.5 border-b-2 border-[#8C1D18] dark:border-[#E08A7E] text-[#1C1B19] dark:text-[#F2EFE9] font-medium transition-colors">About</a>
         <a href="#/experience" data-page="experience" class="nav-route nav-link pb-0.5 border-b-2 border-transparent text-[#59554E] dark:text-[#A8A299] hover:text-[#1C1B19] dark:hover:text-[#F2EFE9] transition-colors">Experience</a>
-        <a href="#/publications" data-page="publications" class="nav-route nav-link pb-0.5 border-b-2 border-transparent text-[#59554E] dark:text-[#A8A299] hover:text-[#1C1B19] dark:hover:text-[#F2EFE9] transition-colors">Publications</a>
+        <a href="#/opensource" data-page="opensource" class="nav-route nav-link pb-0.5 border-b-2 border-transparent text-[#59554E] dark:text-[#A8A299] hover:text-[#1C1B19] dark:hover:text-[#F2EFE9] transition-colors">Open Source</a>
         <a href="#/contact" data-page="contact" class="nav-route nav-link pb-0.5 border-b-2 border-transparent text-[#59554E] dark:text-[#A8A299] hover:text-[#1C1B19] dark:hover:text-[#F2EFE9] transition-colors">Contact</a>
       </nav>
 
@@ -117,7 +117,7 @@
     <div id="mobile-menu" class="hidden md:hidden border-t border-[#E4E0D8] dark:border-[#2C2A26] bg-[#FAF9F6] dark:bg-[#161513] px-5 py-3 space-y-2 text-[15px]">
       <a href="#/home" data-page="home" class="nav-route mobile-nav-link block py-1 text-[#1C1B19] dark:text-[#F2EFE9]">About</a>
       <a href="#/experience" data-page="experience" class="nav-route mobile-nav-link block py-1 text-[#59554E] dark:text-[#A8A299]">Experience</a>
-      <a href="#/publications" data-page="publications" class="nav-route mobile-nav-link block py-1 text-[#59554E] dark:text-[#A8A299]">Publications</a>
+      <a href="#/opensource" data-page="opensource" class="nav-route mobile-nav-link block py-1 text-[#59554E] dark:text-[#A8A299]">Open Source</a>
       <a href="#/contact" data-page="contact" class="nav-route mobile-nav-link block py-1 text-[#59554E] dark:text-[#A8A299]">Contact</a>
     </div>
   </header>
@@ -142,8 +142,6 @@
           <a href="https://github.com/sodacorsair" target="_blank" rel="noopener noreferrer" class="scholar-link">GitHub</a>
           <span class="text-[#B5AFA5]">·</span>
           <a href="https://www.linkedin.com/in/haisheng-lian/" target="_blank" rel="noopener noreferrer" class="scholar-link">LinkedIn</a>
-          <span class="text-[#B5AFA5]">·</span>
-          <a href="https://scholar.google.com/citations?user=Gi1FZqIAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="scholar-link">Google Scholar</a>
           <span class="text-[#B5AFA5]">·</span>
           <button id="open-cv-btn" type="button" class="bracket-btn">Curriculum Vitae</button>
         </div>
@@ -208,36 +206,36 @@
       <div id="timeline-list" class="divide-y divide-[#E4E0D8] dark:divide-[#2C2A26]"></div>
     </section>
 
-    <!-- ==================== PAGE 4: PUBLICATIONS ==================== -->
-    <section id="page-publications" class="page-section">
+    <!-- ==================== PAGE 3: OPEN SOURCE CONTRIBUTIONS ==================== -->
+    <section id="page-opensource" class="page-section">
       <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 pb-5 border-b border-[#E4E0D8] dark:border-[#2C2A26]">
         <div>
-          <h1 class="font-display text-3xl sm:text-4xl font-medium text-[#1C1B19] dark:text-[#F5F2EC]">Publications</h1>
-          <p class="mt-1 text-sm italic text-[#59554E] dark:text-[#A8A299]">9 peer-reviewed journal articles · 228+ citations on Google Scholar.</p>
+          <h1 class="font-display text-3xl sm:text-4xl font-medium text-[#1C1B19] dark:text-[#F5F2EC]">Open Source Contributions</h1>
+          <p class="mt-1 text-sm italic text-[#59554E] dark:text-[#A8A299]">Pull requests and infrastructure fixes across the vLLM and SGLang ecosystems.</p>
         </div>
-        <a href="https://scholar.google.com/citations?user=Gi1FZqIAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="scholar-link text-sm self-start sm:self-auto">Google Scholar Profile</a>
+        <a href="https://github.com/sodacorsair" target="_blank" rel="noopener noreferrer" class="scholar-link text-sm self-start sm:self-auto">GitHub Profile</a>
       </div>
 
       <div class="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E4E0D8] dark:border-[#2C2A26] pb-4">
-        <div id="pub-filters" class="flex flex-wrap items-center gap-4 text-sm">
-          <button type="button" data-filter="all" class="pub-tab font-medium text-[#8C1D18] dark:text-[#E08A7E] underline underline-offset-4">All (9)</button>
-          <button type="button" data-filter="first" class="pub-tab text-[#59554E] dark:text-[#A8A299] hover:text-[#1C1B19] dark:hover:text-[#F2EFE9]">First Author (3)</button>
-          <button type="button" data-filter="cloud" class="pub-tab text-[#59554E] dark:text-[#A8A299] hover:text-[#1C1B19] dark:hover:text-[#F2EFE9]">Cloud &amp; Security</button>
-          <button type="button" data-filter="fl" class="pub-tab text-[#59554E] dark:text-[#A8A299] hover:text-[#1C1B19] dark:hover:text-[#F2EFE9]">Federated Learning</button>
-          <button type="button" data-filter="ml" class="pub-tab text-[#59554E] dark:text-[#A8A299] hover:text-[#1C1B19] dark:hover:text-[#F2EFE9]">RL &amp; Graph</button>
+        <div id="oss-filters" class="flex flex-wrap items-center gap-4 text-sm">
+          <button type="button" data-filter="all" class="oss-tab font-medium text-[#8C1D18] dark:text-[#E08A7E] underline underline-offset-4">All (6)</button>
+          <button type="button" data-filter="merged" class="oss-tab text-[#59554E] dark:text-[#A8A299] hover:text-[#1C1B19] dark:hover:text-[#F2EFE9]">Merged (2)</button>
+          <button type="button" data-filter="open" class="oss-tab text-[#59554E] dark:text-[#A8A299] hover:text-[#1C1B19] dark:hover:text-[#F2EFE9]">In Review (4)</button>
+          <button type="button" data-filter="vllm" class="oss-tab text-[#59554E] dark:text-[#A8A299] hover:text-[#1C1B19] dark:hover:text-[#F2EFE9]">vLLM</button>
+          <button type="button" data-filter="sglang" class="oss-tab text-[#59554E] dark:text-[#A8A299] hover:text-[#1C1B19] dark:hover:text-[#F2EFE9]">SGLang</button>
         </div>
-        <input id="pub-search" type="text" placeholder="Filter publications..." class="w-full sm:w-52 px-2.5 py-1 text-sm bg-transparent border-b border-[#CFC9BE] dark:border-[#3D3A34] text-[#1C1B19] dark:text-[#F2EFE9] placeholder:text-[#8E887E] placeholder:italic focus:outline-none focus:border-[#8C1D18] dark:focus:border-[#E08A7E]" />
+        <input id="oss-search" type="text" placeholder="Filter contributions..." class="w-full sm:w-52 px-2.5 py-1 text-sm bg-transparent border-b border-[#CFC9BE] dark:border-[#3D3A34] text-[#1C1B19] dark:text-[#F2EFE9] placeholder:text-[#8E887E] placeholder:italic focus:outline-none focus:border-[#8C1D18] dark:focus:border-[#E08A7E]" />
       </div>
 
-      <div id="pub-count-bar" class="mt-3 text-xs italic text-[#6B665D] dark:text-[#9A948A]">Showing 9 of 9 publications</div>
-      <ol id="publications-list" class="mt-2 divide-y divide-[#E4E0D8] dark:divide-[#2C2A26]"></ol>
+      <div id="oss-count-bar" class="mt-3 text-xs italic text-[#6B665D] dark:text-[#9A948A]">Showing 6 of 6 contributions</div>
+      <ol id="opensource-list" class="mt-2 divide-y divide-[#E4E0D8] dark:divide-[#2C2A26]"></ol>
     </section>
 
-    <!-- ==================== PAGE 6: CONTACT ==================== -->
+    <!-- ==================== PAGE 4: CONTACT ==================== -->
     <section id="page-contact" class="page-section">
       <div class="pb-5 border-b border-[#E4E0D8] dark:border-[#2C2A26]">
         <h1 class="font-display text-3xl sm:text-4xl font-medium text-[#1C1B19] dark:text-[#F5F2EC]">Contact</h1>
-        <p class="mt-1 text-sm italic text-[#59554E] dark:text-[#A8A299]">Open to discussions on Applied AI, Distributed Systems roles, and PhD research collaborations.</p>
+        <p class="mt-1 text-sm italic text-[#59554E] dark:text-[#A8A299]">Open to discussions on Applied AI, AI Infrastructure, Distributed Systems roles, and research collaborations.</p>
       </div>
 
       <dl class="mt-6 space-y-4 text-[15.5px]">
@@ -292,7 +290,7 @@
   <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2 border border-[#D8D3C8] dark:border-[#32302B] bg-[#1C1B19] dark:bg-[#F5F2EC] text-[#FAF9F6] dark:text-[#1C1B19] text-xs shadow-md opacity-0 translate-y-2 pointer-events-none transition-all duration-200"></div>
 
   <script>
-    const PAGES = ['home', 'experience', 'publications', 'contact'];
+    const PAGES = ['home', 'experience', 'opensource', 'contact'];
 
     const TIMELINE_DATA = [
       {
@@ -301,12 +299,7 @@
         period: 'Jun 2020 – Jul 2025',
         role: 'Software Engineer',
         org: 'Microsoft',
-        summary: 'Designed and operated large-scale datacenter automation services and multi-agent SRE orchestration platforms across hundreds of thousands of production nodes.',
-        highlights: [
-          'Architected Fleet Assistant, a Hub-and-Spoke multi-agent SRE system using LangGraph, Semantic Kernel, and hybrid BM25/n-gram/RRF retrieval.',
-          'Built OpsGenesis GenAI diagnostic copilot and React/TypeScript operational portal over Geneva and Azure Data Explorer.',
-          'Engineered cloud lifecycle automation: APS across 700k+ nodes (AKS & Service Bus), metadata pipeline for 60k+ racks and 1M+ assets, and database migration across 2,400+ clusters.'
-        ]
+        summary: 'Designed and operated large-scale datacenter automation services and multi-agent SRE orchestration platforms across hundreds of thousands of production nodes.'
       },
       {
         id: 'trine',
@@ -314,10 +307,7 @@
         period: 'Expected Dec 2026',
         role: 'M.S. in Information Studies',
         org: 'Trine University',
-        summary: 'Graduate study and research spanning AI systems, cloud computing, federated learning, and data-driven decision systems.',
-        highlights: [
-          'Co-authored peer-reviewed publications on federated learning, explainable cloud evaluation, and zero-trust anomaly detection.'
-        ]
+        summary: 'Graduate study and research spanning AI systems, cloud computing, federated learning, and data-driven decision systems.'
       },
       {
         id: 'konka',
@@ -325,10 +315,7 @@
         period: 'Jul 2018 – Jun 2020',
         role: 'Software Engineer',
         org: 'Konka Group',
-        summary: 'Developed and maintained production backend services and data workflows supporting consumer platform operations.',
-        highlights: [
-          'Delivered reliable backend APIs and system integrations across cross-functional engineering teams.'
-        ]
+        summary: 'Developed and maintained production backend services and data workflows supporting consumer platform operations.'
       },
       {
         id: 'sysu',
@@ -336,130 +323,90 @@
         period: 'Sep 2014 – Jun 2018',
         role: 'B.S. in Materials Science',
         org: 'Sun Yat-sen University',
-        summary: 'Undergraduate training in physical sciences, quantitative modeling, and analytical problem solving.',
-        highlights: [
-          'Built a first-principles scientific foundation applied to distributed systems engineering and machine learning research.'
-        ]
+        summary: 'Undergraduate training in physical sciences, quantitative modeling, and analytical problem solving.'
       }
     ];
 
-    const PUBLICATIONS_DATA = [
+    const OPENSOURCE_DATA = [
       {
-        id: 'pub-2026-aml',
-        year: 2026,
-        title: 'A Comparative Evaluation of Graph Representation Strategies for Anti-Money-Laundering Transaction Classification on a Public Synthetic Benchmark',
-        authors: 'J Fan, H Lian',
-        venue: 'Annals of Applied Sciences, 7(1)',
-        citations: null,
-        firstAuthor: false,
-        topic: 'ml',
-        url: 'https://scholar.google.com/citations?user=Gi1FZqIAAAAJ&hl=en',
-        bibtex: `@article{fan2026comparative,\n  title={A Comparative Evaluation of Graph Representation Strategies for Anti-Money-Laundering Transaction Classification on a Public Synthetic Benchmark},\n  author={Fan, Jiayan and Lian, Haisheng},\n  journal={Annals of Applied Sciences},\n  volume={7},\n  number={1},\n  year={2026}\n}`
+        id: 'sglang-omni-5449',
+        ecosystem: 'sglang',
+        repo: 'sgl-project/sglang-omni',
+        prNumber: 5449,
+        status: 'merged',
+        date: 'Dec 2026',
+        title: 'Fix macOS 15 Voxt system audio helper CoreAudio tap handling',
+        summary: 'Resolved a stereo-as-mono audio capture bug (997 Hz shifted to 480 Hz) across four CoreAudio tap configurations on macOS 15 while preserving macOS 26 behavior, closing issues #4939 and #5275.',
+        prUrl: 'https://github.com/sgl-project/sglang-omni/pull/5449',
+        repoUrl: 'https://github.com/sgl-project/sglang-omni'
       },
       {
-        id: 'pub-2025-zerotrust',
-        year: 2025,
-        title: 'AI-Powered Anomaly Detection in Cloud Environments: A Lightweight Security Framework under Zero Trust Architecture',
-        authors: 'H Lian, X Wang, C Zhang',
-        venue: 'Academia Nexus Journal, 4(2)',
-        citations: 10,
-        firstAuthor: true,
-        topic: 'cloud',
-        url: 'https://scholar.google.com/citations?user=Gi1FZqIAAAAJ&hl=en',
-        bibtex: `@article{lian2025ai,\n  title={AI-Powered Anomaly Detection in Cloud Environments: A Lightweight Security Framework under Zero Trust Architecture},\n  author={Lian, Haisheng and Wang, X and Zhang, C},\n  journal={Academia Nexus Journal},\n  volume={4},\n  number={2},\n  year={2025}\n}`
+        id: 'vllm-metal-1655',
+        ecosystem: 'vllm',
+        repo: 'vllm-project/vllm-metal',
+        prNumber: 1655,
+        status: 'merged',
+        date: 'Dec 2026',
+        title: 'Isolate disk-tier KV cache directories for non-GGUF loaders',
+        summary: 'Separated disk-tier KV cache directories across non-GGUF model loaders to prevent silent stale-cache corruption during Apple Silicon Metal inference.',
+        prUrl: 'https://github.com/vllm-project/vllm-metal/pull/1655',
+        repoUrl: 'https://github.com/vllm-project/vllm-metal'
       },
       {
-        id: 'pub-2025-radar',
-        year: 2025,
-        title: 'A Low-Complexity Joint Angle Estimation Algorithm for Weather Radar Echo Signals Based on Modified ESPRIT',
-        authors: 'C Chen, Z Zhang, H Lian',
-        venue: 'Journal of Industrial Engineering and Applied Science, 3(2), 33–43',
-        citations: 16,
-        firstAuthor: false,
-        topic: 'ml',
-        url: 'https://scholar.google.com/citations?user=Gi1FZqIAAAAJ&hl=en',
-        bibtex: `@article{chen2025low,\n  title={A Low-Complexity Joint Angle Estimation Algorithm for Weather Radar Echo Signals Based on Modified ESPRIT},\n  author={Chen, C and Zhang, Z and Lian, Haisheng},\n  journal={Journal of Industrial Engineering and Applied Science},\n  volume={3},\n  number={2},\n  pages={33--43},\n  year={2025}\n}`
+        id: 'sglang-60338',
+        ecosystem: 'sglang',
+        repo: 'sgl-project/sglang',
+        prNumber: 60338,
+        status: 'open',
+        date: 'Dec 2026',
+        title: 'Fix MLX grammar polling behavior (fix/mlx-grammar-poll)',
+        summary: 'Addressed MLX constrained-decoding grammar polling edge cases for structured output generation on Apple Silicon.',
+        prUrl: 'https://github.com/sgl-project/sglang/pull/60338',
+        repoUrl: 'https://github.com/sgl-project/sglang'
       },
       {
-        id: 'pub-2024-fl-cloud',
-        year: 2024,
-        title: 'Privacy-Preserving AI Analytics in Cloud Computing: A Federated Learning Approach for Cross-Organizational Data Collaboration',
-        authors: 'J Fan, H Lian, W Liu',
-        venue: 'Spectrum of Research, 4(2)',
-        citations: 58,
-        firstAuthor: false,
-        topic: 'fl',
-        url: 'https://spectrumofresearch.com/index.php/sr/article/view/15',
-        bibtex: `@article{fan2024privacy,\n  title={Privacy-Preserving AI Analytics in Cloud Computing: A Federated Learning Approach for Cross-Organizational Data Collaboration},\n  author={Fan, Jiayan and Lian, Haisheng and Liu, Wenbo},\n  journal={Spectrum of Research},\n  volume={4},\n  number={2},\n  year={2024}\n}`
+        id: 'vllm-omni-12478',
+        ecosystem: 'vllm',
+        repo: 'vllm-project/vllm-omni',
+        prNumber: 12478,
+        status: 'open',
+        date: 'Dec 2026',
+        title: 'Add Qwen3-TTS serving recipe for Apple Silicon M4 (24GB)',
+        summary: 'Documented and validated an end-to-end Qwen3-TTS serving workflow tuned for single-device Apple Silicon M4 (24GB) environments following approved proposal #2645.',
+        prUrl: 'https://github.com/vllm-project/vllm-omni/pull/12478',
+        repoUrl: 'https://github.com/vllm-project/vllm-omni'
       },
       {
-        id: 'pub-2024-fl-health',
-        year: 2024,
-        title: 'A Privacy-Preserving Federated Learning Framework for Healthcare Big Data Analytics in Multi-Cloud Environments',
-        authors: 'H Zhang, E Feng, H Lian',
-        venue: 'Spectrum of Research, 4(1)',
-        citations: 22,
-        firstAuthor: false,
-        topic: 'fl',
-        url: 'https://scholar.google.com/citations?user=Gi1FZqIAAAAJ&hl=en',
-        bibtex: `@article{zhang2024privacy,\n  title={A Privacy-Preserving Federated Learning Framework for Healthcare Big Data Analytics in Multi-Cloud Environments},\n  author={Zhang, H and Feng, Enmiao and Lian, Haisheng},\n  journal={Spectrum of Research},\n  volume={4},\n  number={1},\n  year={2024}\n}`
+        id: 'vllm-omni-12559',
+        ecosystem: 'vllm',
+        repo: 'vllm-project/vllm-omni',
+        prNumber: 12559,
+        status: 'open',
+        date: 'Dec 2026',
+        title: 'Refactor KV-cache attention test coverage',
+        summary: 'Contributed KV-cache attention test refactoring and triage improvements aligned with approved test-suite proposal #11924.',
+        prUrl: 'https://github.com/vllm-project/vllm-omni/pull/12559',
+        repoUrl: 'https://github.com/vllm-project/vllm-omni'
       },
       {
-        id: 'pub-2024-lifecycle',
-        year: 2024,
-        title: 'Intelligent Data Lifecycle Management in Cloud Storage: An AI-Driven Approach to Optimize Cost and Performance',
-        authors: 'H Lian, T Mo, C Zhang',
-        venue: 'Academia Nexus Journal, 3(3)',
-        citations: 17,
-        firstAuthor: true,
-        topic: 'cloud',
-        url: 'https://scholar.google.com/citations?user=Gi1FZqIAAAAJ&hl=en',
-        bibtex: `@article{lian2024intelligent,\n  title={Intelligent Data Lifecycle Management in Cloud Storage: An AI-Driven Approach to Optimize Cost and Performance},\n  author={Lian, Haisheng and Mo, T and Zhang, C},\n  journal={Academia Nexus Journal},\n  volume={3},\n  number={3},\n  year={2024}\n}`
-      },
-      {
-        id: 'pub-2024-trustlens',
-        year: 2024,
-        title: 'CloudTrustLens: An Explainable AI Framework for Transparent Service Evaluation and Selection in Multi-Provider Cloud Markets',
-        authors: 'E Feng, H Lian, C Cheng',
-        venue: 'Journal of Computing Innovations and Applications, 2(2), 21–32',
-        citations: 13,
-        firstAuthor: false,
-        topic: 'cloud',
-        url: 'https://ciascholar.org/index.php/jcia/article/view/16/16',
-        bibtex: `@article{feng2024cloudtrustlens,\n  title={CloudTrustLens: An Explainable AI Framework for Transparent Service Evaluation and Selection in Multi-Provider Cloud Markets},\n  author={Feng, Enmiao and Lian, Haisheng and Cheng, C},\n  journal={Journal of Computing Innovations and Applications},\n  volume={2},\n  number={2},\n  pages={21--32},\n  year={2024}\n}`
-      },
-      {
-        id: 'pub-2023-hft-rl',
-        year: 2023,
-        title: 'Anomaly Pattern Recognition and Risk Control in High-Frequency Trading Using Reinforcement Learning',
-        authors: 'W Liu, G Rao, H Lian',
-        venue: 'Journal of Computing Innovations and Applications, 1(2), 47–58',
-        citations: 67,
-        firstAuthor: false,
-        topic: 'ml',
-        url: 'https://scholar.google.com/citations?user=Gi1FZqIAAAAJ&hl=en',
-        bibtex: `@article{liu2023anomaly,\n  title={Anomaly Pattern Recognition and Risk Control in High-Frequency Trading Using Reinforcement Learning},\n  author={Liu, Wenbo and Rao, G and Lian, Haisheng},\n  journal={Journal of Computing Innovations and Applications},\n  volume={1},\n  number={2},\n  pages={47--58},\n  year={2023}\n}`
-      },
-      {
-        id: 'pub-2023-orchestration',
-        year: 2023,
-        title: 'Dynamic Resource Orchestration for Cloud Applications through AI-Driven Workload Prediction and Analysis',
-        authors: 'H Lian, P Li, G Wang',
-        venue: 'Artificial Intelligence and Machine Learning Review, 4(4), 1–14',
-        citations: 25,
-        firstAuthor: true,
-        topic: 'cloud',
-        url: 'https://scipublication.com/index.php/AIMLR/article/view/169',
-        bibtex: `@article{lian2023dynamic,\n  title={Dynamic Resource Orchestration for Cloud Applications through AI-Driven Workload Prediction and Analysis},\n  author={Lian, Haisheng and Li, Pengfei and Wang, Gaike},\n  journal={Artificial Intelligence and Machine Learning Review},\n  volume={4},\n  number={4},\n  pages={1--14},\n  year={2023}\n}`
+        id: 'sglang-omni-4656',
+        ecosystem: 'sglang',
+        repo: 'sgl-project/sglang-omni',
+        prNumber: 4656,
+        status: 'open',
+        date: 'Dec 2026',
+        title: 'Fix Voxt meeting keyboard shortcuts (fix/voxt-meeting-shortcuts)',
+        summary: 'Improved reliability and handling of Voxt meeting keyboard shortcuts in the SGLang-Omni desktop voice workflow.',
+        prUrl: 'https://github.com/sgl-project/sglang-omni/pull/4656',
+        repoUrl: 'https://github.com/sgl-project/sglang-omni'
       }
     ];
 
     const state = {
       page: 'home',
       expFilter: 'all',
-      projFilter: 'all',
-      pubFilter: 'all',
-      pubSearch: ''
+      ossFilter: 'all',
+      ossSearch: ''
     };
 
     function showToast(msg) {
@@ -531,10 +478,6 @@
       return PAGES.includes(h) ? h : 'home';
     }
 
-    function formatAuthors(authors) {
-      return authors.replace(/H Lian/g, '<strong class="text-[#1C1B19] dark:text-[#F5F2EC] font-semibold">H Lian</strong>');
-    }
-
     function renderTimeline() {
       const container = document.getElementById('timeline-list');
       const items = TIMELINE_DATA.filter(item => state.expFilter === 'all' || item.type === state.expFilter);
@@ -552,47 +495,50 @@
       `).join('');
     }
 
-    function renderPublications() {
-      const container = document.getElementById('publications-list');
-      const countBar = document.getElementById('pub-count-bar');
-      const q = state.pubSearch.trim().toLowerCase();
+    function renderOpenSource() {
+      const container = document.getElementById('opensource-list');
+      const countBar = document.getElementById('oss-count-bar');
+      const q = state.ossSearch.trim().toLowerCase();
 
-      const items = PUBLICATIONS_DATA.filter(pub => {
+      const items = OPENSOURCE_DATA.filter(item => {
         const matchesFilter =
-          state.pubFilter === 'all' ||
-          (state.pubFilter === 'first' && pub.firstAuthor) ||
-          pub.topic === state.pubFilter;
+          state.ossFilter === 'all' ||
+          item.status === state.ossFilter ||
+          item.ecosystem === state.ossFilter;
         const matchesSearch =
           !q ||
-          pub.title.toLowerCase().includes(q) ||
-          pub.venue.toLowerCase().includes(q) ||
-          pub.authors.toLowerCase().includes(q) ||
-          String(pub.year).includes(q);
+          item.title.toLowerCase().includes(q) ||
+          item.repo.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q) ||
+          String(item.prNumber).includes(q);
         return matchesFilter && matchesSearch;
       });
 
-      countBar.textContent = `Showing ${items.length} of ${PUBLICATIONS_DATA.length} publications`;
+      countBar.textContent = `Showing ${items.length} of ${OPENSOURCE_DATA.length} contributions`;
 
       if (items.length === 0) {
-        container.innerHTML = `<li class="py-8 italic text-sm text-[#6B665D] dark:text-[#9A948A]">No publications match your current filter.</li>`;
+        container.innerHTML = `<li class="py-8 italic text-sm text-[#6B665D] dark:text-[#9A948A]">No contributions match your current filter.</li>`;
         return;
       }
 
-      container.innerHTML = items.map((pub, idx) => `
+      container.innerHTML = items.map((item, idx) => `
         <li class="py-5">
           <div class="flex items-baseline gap-3">
             <span class="text-xs font-mono text-[#857F75] shrink-0">[${items.length - idx}]</span>
             <div class="flex-1">
-              <div class="text-[16px] font-medium text-[#1C1B19] dark:text-[#F5F2EC] leading-snug">
-                <a href="${pub.url}" target="_blank" rel="noopener noreferrer" class="hover:text-[#8C1D18] dark:hover:text-[#E08A7E] transition-colors">${pub.title}</a>
+              <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                <span class="font-mono text-xs text-[#59554E] dark:text-[#A8A299]">${item.repo} · #${item.prNumber}</span>
+                <span class="text-xs italic ${item.status === 'merged' ? 'text-[#2D6A4F] dark:text-[#74C69D] font-medium' : 'text-[#6B665D] dark:text-[#9A948A]'}">
+                  ${item.status === 'merged' ? 'Merged' : 'In Review'} · ${item.date}
+                </span>
               </div>
-              <div class="mt-1 text-[14.5px] text-[#35322E] dark:text-[#CFCAC0]">
-                ${formatAuthors(pub.authors)} (${pub.year}). <em>${pub.venue}</em>.${pub.citations !== null ? ` <span class="text-[#6B665D] dark:text-[#9A948A]">(${pub.citations} citations)</span>` : ''}
+              <div class="mt-1 text-[16.5px] font-medium text-[#1C1B19] dark:text-[#F5F2EC] leading-snug">
+                <a href="${item.prUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-[#8C1D18] dark:hover:text-[#E08A7E] transition-colors">${item.title}</a>
               </div>
-              <div class="mt-1.5 flex items-center gap-3 text-sm">
-                <a href="${pub.url}" target="_blank" rel="noopener noreferrer" class="bracket-btn">[Paper]</a>
-                <button type="button" data-bib-id="${pub.id}" class="copy-bib-btn bracket-btn">[BibTeX]</button>
-                ${pub.firstAuthor ? `<span class="text-xs italic text-[#6B665D] dark:text-[#9A948A]">First Author</span>` : ''}
+              <p class="mt-1.5 text-[14.5px] text-[#35322E] dark:text-[#CFCAC0] leading-relaxed">${item.summary}</p>
+              <div class="mt-2 flex items-center gap-3 text-sm">
+                <a href="${item.prUrl}" target="_blank" rel="noopener noreferrer" class="bracket-btn">[Pull Request]</a>
+                <a href="${item.repoUrl}" target="_blank" rel="noopener noreferrer" class="bracket-btn">[Repository]</a>
               </div>
             </div>
           </div>
@@ -622,7 +568,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       initTheme();
       renderTimeline();
-      renderPublications();
+      renderOpenSource();
       navigateTo(getPageFromHash(), false);
 
       window.addEventListener('hashchange', () => {
@@ -663,29 +609,22 @@
         renderTimeline();
       });
 
-      document.getElementById('pub-filters').addEventListener('click', (e) => {
-        const btn = e.target.closest('.pub-tab');
+      document.getElementById('oss-filters').addEventListener('click', (e) => {
+        const btn = e.target.closest('.oss-tab');
         if (!btn) return;
-        state.pubFilter = btn.dataset.filter;
-        document.querySelectorAll('.pub-tab').forEach(b => {
+        state.ossFilter = btn.dataset.filter;
+        document.querySelectorAll('.oss-tab').forEach(b => {
           const active = b === btn;
           b.className = active
-            ? 'pub-tab font-medium text-[#8C1D18] dark:text-[#E08A7E] underline underline-offset-4'
-            : 'pub-tab text-[#59554E] dark:text-[#A8A299] hover:text-[#1C1B19] dark:hover:text-[#F2EFE9]';
+            ? 'oss-tab font-medium text-[#8C1D18] dark:text-[#E08A7E] underline underline-offset-4'
+            : 'oss-tab text-[#59554E] dark:text-[#A8A299] hover:text-[#1C1B19] dark:hover:text-[#F2EFE9]';
         });
-        renderPublications();
+        renderOpenSource();
       });
 
-      document.getElementById('pub-search').addEventListener('input', (e) => {
-        state.pubSearch = e.target.value;
-        renderPublications();
-      });
-
-      document.getElementById('publications-list').addEventListener('click', (e) => {
-        const btn = e.target.closest('.copy-bib-btn');
-        if (!btn) return;
-        const pub = PUBLICATIONS_DATA.find(p => p.id === btn.dataset.bibId);
-        if (pub) copyText(pub.bibtex, 'BibTeX copied to clipboard.');
+      document.getElementById('oss-search').addEventListener('input', (e) => {
+        state.ossSearch = e.target.value;
+        renderOpenSource();
       });
 
       document.getElementById('copy-profile-url').addEventListener('click', () => {
